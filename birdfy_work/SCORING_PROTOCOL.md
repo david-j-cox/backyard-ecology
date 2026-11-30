@@ -62,3 +62,15 @@ Write `scores/scores_YYYY-MM-DD.csv` with Python's `csv` module (so quoting is c
 - **The cyan line** on every sheet, including cropped zooms, marks the true side boundary at x = 1152. Use it for both pecks and side time.
 - **Seeds:** the small striped/tan seed in the feeder-right (image-left) tray is the **safflower**. That is what it looks like on this camera. Do not report "no safflower seen". Note only real changes, such as refills, empty trays or mealworms appearing or running out.
 - **Helper scripts:** give any helper scripts a name specific to your day, such as `scripts/d1112_*.py`. Shared names were overwritten by other agents in the first batch.
+
+## Peck rule after David's IOA review (2026-11-24)
+
+David checked 43 clips against our scores. Species and side time agreed almost perfectly, but we undercounted pecks: right pecks were 103 against his 124 (about 17% low), and 11 of 13 peck corrections went up. Our scorers were dropping dips because contact with the seed could not be seen. Count the way David does:
+
+- **Count every head-down dip toward the tray as a peck**, even when the bill is hidden by the body, the frame edge, the lens or motion blur. Do not require visible contact.
+- **Grabs count.** Picking up a seed, nut or mealworm from the tray is a peck.
+- **A blurred lunge or drop toward the seed counts** unless the bird clearly stops short (for example, the head stays above the rim or turns away).
+- **Not pecks:** handling or cracking a seed already in the bill, looking around, the bill resting on or tapping the rail with no dip toward the seed.
+- **Peck times:** give the best estimate for each dip, even if approximate. `peck_range` should now reflect real doubt about the count, not dips left out of it.
+- **Every animal on the feeder gets a row.** Check the whole clip for a second bird arriving after the first leaves; David found one we missed (Nov 19 10:31, a second titmouse).
+- **Calibration examples (David's counts):** 2026-11-15_114003 bluebird L2 R8 (we had L1 R0); 2026-11-15_114520 wren R4 (R1); 2026-11-15_114644 bluebird R6 (R3); 2026-11-18_172019 cardinal R1 (R0); 2026-11-18_172716 cardinal L1 (L0).
