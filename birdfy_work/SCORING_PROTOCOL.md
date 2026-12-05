@@ -74,3 +74,7 @@ David checked 43 clips against our scores. Species and side time agreed almost p
 - **Peck times:** give the best estimate for each dip, even if approximate. `peck_range` should now reflect real doubt about the count, not dips left out of it.
 - **Every animal on the feeder gets a row.** Check the whole clip for a second bird arriving after the first leaves; David found one we missed (Nov 19 10:31, a second titmouse).
 - **Calibration examples (David's counts):** 2026-11-15_114003 bluebird L2 R8 (we had L1 R0); 2026-11-15_114520 wren R4 (R1); 2026-11-15_114644 bluebird R6 (R3); 2026-11-18_172019 cardinal R1 (R0); 2026-11-18_172716 cardinal L1 (L0).
+
+## IOA result for the peck rule (2026-12-05)
+
+David reviewed the 157 remaining sampled clips (Nov 15-23 remainder, Nov 24-29, Nov 30-Dec 1, Dec 2-3, Dec 4) and agreed with every value, so no corrections were needed. The "count every dip toward the tray" rule from 2026-11-24 stands as written; the higher peck rate it gives (about 30 pecks/min against about 22 before) matches his counts. Record: ioa/david_review_2026-12-05_all_confirmed.csv.
