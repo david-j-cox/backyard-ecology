@@ -16,6 +16,9 @@ from datetime import date, datetime, timedelta
 import requests
 from requests.exceptions import HTTPError, RequestException
 import pandas as pd
+import pyarrow as pa
+import pyarrow.compute as pc
+import pyarrow.parquet as pq
 from pathlib import Path
 
 GRAPHQL_URL = "https://app.birdweather.com/graphql"
@@ -306,47 +309,102 @@ def log_memory(label):
         pass
 
 
-def load_existing(filepath):
-    """Read the parquet once; returns (df with a _date column, {(county, date): rows})."""
+def get_existing_daily_counts(filepath):
+    """
+    Return {(county, date): row_count}, reading only the two columns needed.
+
+    The full file is 18M+ rows; loading all of it into pandas took over 9 GB,
+    which is what pushed the 16 GB CI runner over the edge.
+    """
     if not filepath.exists():
-        return None, {}
-    df = pd.read_parquet(filepath)
-    df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
-    df["_date"] = df["timestamp"].dt.date
-    return df, df.groupby(["county", "_date"]).size().to_dict()
+        return {}
+    df = pq.read_table(filepath, columns=["county", "timestamp"]).to_pandas()
+    df["county"] = df["county"].astype("category")
+    ts = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
+    counts = df.groupby([df["county"], ts.dt.date], observed=True).size()
+    return {k: int(v) for k, v in counts.items()}
 
 
-def merge_fetched(base, fetched):
+def _as_table(df, schema):
+    """Convert fetched rows to an Arrow table matching the existing file's schema."""
+    df = convert_dates(df.copy())
+    extra = [c for c in df.columns if c not in schema.names]
+    if extra:
+        print(f"  Note: dropping columns not in the data file: {extra}")
+    cols = {}
+    for field in schema:
+        if field.name in df.columns:
+            cols[field.name] = pa.array(df[field.name], from_pandas=True).cast(field.type, safe=False)
+        else:
+            cols[field.name] = pa.nulls(len(df), type=field.type)
+    return pa.table(cols, schema=schema)
+
+
+def merge_fetched(filepath, fetched, batch_rows=500_000):
     """
-    Swap each fetched county+date's rows into base in one pass.
+    Swap each fetched county+date's rows into the parquet file, streaming.
 
-    base is the in-memory frame from load_existing (or None); fetched maps
-    (county, date) -> freshly fetched DataFrame. Old rows for a day are only
-    dropped here, once the replacement is already in hand, so a failed fetch
-    never deletes data. Returns the merged frame with a _date column.
+    fetched maps (county, date) -> freshly fetched DataFrame. The existing
+    file is read in batches; rows for a replaced county-day (or any row whose
+    (id, county) was re-fetched) are dropped, the rest are copied to a temp
+    file, and the new rows are appended. Memory stays around one batch
+    rather than the whole file. The temp file replaces the original only
+    after a complete write, so a failure leaves the old file intact. Old rows
+    for a day are only dropped once the replacement is in hand, so a failed
+    fetch never deletes data.
     """
-    if not fetched:
-        return base
-    # Normalize here rather than trusting the caller: concatenating a datetime
-    # timestamp column onto a string one yields object dtype, which pyarrow
-    # refuses to write, and the whole day's fetch would be lost.
-    new = pd.concat([convert_dates(d.copy()) for d in fetched.values()], ignore_index=True)
-    new["timestamp"] = pd.to_datetime(new["timestamp"], errors="coerce", utc=True)
-    new["_date"] = new["timestamp"].dt.date
-    if base is None:
-        return dedupe(new)
-    keys = pd.MultiIndex.from_tuples(list(fetched.keys()))
-    mask = pd.MultiIndex.from_arrays([base["county"], base["_date"]]).isin(keys)
-    removed = int(mask.sum())
-    if removed:
-        print(f"  Replacing {removed:,} existing rows across {len(fetched)} county-days")
-    kept = base[~mask]
-    del base
-    return dedupe(pd.concat([kept, new], ignore_index=True))
+    filepath = Path(filepath)
+    new_df = pd.concat(list(fetched.values()), ignore_index=True)
+    new_df = dedupe(convert_dates(new_df))
 
+    if not filepath.exists():
+        write_parquet_atomic(new_df, filepath)
+        return
 
-def save(df, filepath):
-    write_parquet_atomic(df.drop(columns=["_date"]), filepath)
+    src = pq.ParquetFile(filepath)
+    schema = src.schema_arrow
+    new_tbl = _as_table(new_df, schema)
+    ts_type = schema.field("timestamp").type
+    if not pa.types.is_timestamp(ts_type):
+        raise SystemExit(f"timestamp column is {ts_type}, expected a timestamp; not rewriting")
+    tz = ts_type.tz
+
+    def bound(d):
+        t = datetime(d.year, d.month, d.day)
+        return pa.scalar(pd.Timestamp(t, tz="UTC").tz_convert(tz) if tz else t, type=ts_type)
+
+    windows = [(c, bound(d), bound(d + timedelta(days=1))) for c, d in fetched]
+    new_ids = {c: pa.array(new_df.loc[new_df["county"] == c, "id"].dropna().unique())
+               for c in new_df["county"].unique()}
+
+    tmp = filepath.with_name(f".{filepath.name}.{os.getpid()}.tmp")
+    sweep_orphan_temps(filepath)
+    removed = kept_rows = 0
+    try:
+        with pq.ParquetWriter(tmp, schema) as writer:
+            for batch in src.iter_batches(batch_size=batch_rows):
+                county, ts, ids = batch.column("county"), batch.column("timestamp"), batch.column("id")
+                drop = pa.array([False] * batch.num_rows)
+                for c, lo, hi in windows:
+                    hit = pc.and_(pc.equal(county, c),
+                                  pc.and_(pc.greater_equal(ts, lo), pc.less(ts, hi)))
+                    drop = pc.or_(drop, pc.fill_null(hit, False))
+                for c, id_arr in new_ids.items():
+                    dup = pc.and_(pc.equal(county, c), pc.is_in(ids, value_set=id_arr.cast(ids.type)))
+                    drop = pc.or_(drop, pc.fill_null(dup, False))
+                n_drop = pc.sum(drop).as_py() or 0
+                removed += n_drop
+                keep = batch.filter(pc.invert(drop)) if n_drop else batch
+                kept_rows += keep.num_rows
+                if keep.num_rows:
+                    writer.write_batch(keep)
+            writer.write_table(new_tbl)
+        os.replace(tmp, filepath)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    print(f"  Replaced {removed:,} existing rows with {new_tbl.num_rows:,} fetched rows "
+          f"across {len(fetched)} county-days; file now {kept_rows + new_tbl.num_rows:,} rows")
 
 
 def fetch_one_day(county_key, bbox, day, page_size=500, max_retries=3):
@@ -485,12 +543,12 @@ def main():
         print("FORCE mode: repulling all days regardless of existing counts")
     print()
 
-    # Read the data file once; every fetched day is merged in memory and the
-    # file is rewritten only at checkpoints and at the end. Rewriting the full
-    # (18M+ row) file after every day was slow and the memory peaks are the
-    # likely cause of the "runner lost communication" failures.
-    data, existing_counts = load_existing(output_file)
-    log_memory("after loading existing data")
+    # Fetched days are held in memory and merged into the data file at
+    # checkpoints and at the end, streaming through it in batches. Loading
+    # the whole (18M+ row) file into pandas took over 9 GB, and the merge
+    # doubled that; that is what killed the Nov 24, Nov 28 and Dec 4 runs.
+    existing_counts = get_existing_daily_counts(output_file)
+    log_memory("after scanning existing data")
     if existing_counts:
         n_counties = len(set(c for c, _ in existing_counts))
         n_days = len(existing_counts)
@@ -501,12 +559,11 @@ def main():
     pending = {}
 
     def flush(reason):
-        nonlocal data, pending
+        nonlocal pending
         if not pending:
             return
         print(f"\n  Saving {len(pending)} fetched county-days ({reason})", flush=True)
-        data = merge_fetched(data, pending)
-        save(data, output_file)
+        merge_fetched(output_file, pending)
         pending = {}
         log_memory(f"after save ({reason})")
 
@@ -582,10 +639,10 @@ def main():
     else:
         print(f"  No failures.")
 
-    if data is not None:
-        print(f"\nFinal file: {len(data):,} total rows")
-        if "county" in data.columns:
-            print(f"  Counties: {sorted(data['county'].unique())}")
+    if output_file.exists():
+        print(f"\nFinal file: {pq.ParquetFile(output_file).metadata.num_rows:,} total rows")
+        counties = pq.read_table(output_file, columns=["county"]).column("county").unique()
+        print(f"  Counties: {sorted(counties.to_pylist())}")
     log_memory("end")
 
 if __name__ == "__main__":
