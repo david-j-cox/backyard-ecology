@@ -307,8 +307,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .sp-tip { margin-top: 14px; }
 .sp-reopen { font-size: 13px; cursor: pointer; }
 .sp-inline { display: none; }
-.sp-stage { margin: 4px 0 6px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
-.sp-stage canvas { display: block; }
 .sp-back, .sp-link { font: inherit; font-size: 12px; cursor: pointer; }
 .sp-back { margin: 0 0 8px; padding: 2px 10px; }
 .sp-link { background: none; border: 0; padding: 0; color: var(--accent); text-align: left; }

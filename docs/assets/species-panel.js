@@ -1,9 +1,7 @@
 // Species guide: photos on the left, facts on the right, for whichever
 // species the current tab is about. When a tab covers many species (pooled
 // charts, the feeder chart, species heard), the left panel shows all of them
-// as a grid and the right panel a summary. Above the facts, a small cartoon
-// scene (assets/bird-stage.js) shows the birds moving the way they typically
-// do. Wide screens get two side panels; narrower screens one card above the
+// as a grid and the right panel a summary. Wide screens get two side panels; narrower screens one card above the
 // charts. Click any species name on a chart, or a bird in the grid, to focus
 // the guide on it.
 //
@@ -31,7 +29,6 @@
   const main = document.querySelector("main.wrap");
   const focus = {}; // tab -> species chosen by clicking
   let shownKey = null;
-  let stages = [];
   let off = false;
   try { off = localStorage.getItem(OFF_KEY) === "1"; } catch (e) { /* ignore */ }
 
@@ -172,12 +169,6 @@
     return head;
   }
 
-  function stageHolder(names) {
-    const holder = el("div", "sp-stage");
-    holder.dataset.names = JSON.stringify(names);
-    return holder;
-  }
-
   function factsOne(view) {
     const name = view.name, entry = info[name];
     const frag = document.createDocumentFragment();
@@ -187,7 +178,6 @@
       back.type = "button"; back.addEventListener("click", clearFocus);
       frag.append(back);
     }
-    frag.append(stageHolder([name]));
     const rows = siteFacts(name);
     if (rows.length) {
       frag.append(el("h4", null, `At ${siteName()}`));
@@ -212,7 +202,6 @@
     const frag = document.createDocumentFragment();
     const total = d3.sum(view.list, (d) => d[1]);
     frag.append(headNode(view.label, `${view.list.length} species`));
-    frag.append(stageHolder(view.list.map((d) => d[0]).filter((n) => window.BirdStage && BirdStage.drawable(n)).slice(0, 6)));
     if (total) {
       frag.append(el("h4", null, `Most ${view.unit.split(",")[0]}`));
       const dl = el("dl", "sp-facts-list");
@@ -224,19 +213,6 @@
     }
     frag.append(el("p", "sp-tip", "Pick a bird in the grid, or click a species name on a chart, to see its photos and facts."));
     return frag;
-  }
-
-  function mountStages() {
-    stages.forEach((s) => s && s.destroy());
-    stages = [];
-    if (!window.BirdStage) return;
-    for (const h of document.querySelectorAll(".sp-stage")) {
-      h.replaceChildren();
-      if (h.offsetParent === null) continue; // hidden copy (side panels vs card)
-      const names = JSON.parse(h.dataset.names || "[]");
-      const s = BirdStage.mount(h, names);
-      if (s) stages.push(s);
-    }
   }
 
   function place() {
@@ -269,7 +245,6 @@
     if (!view) {
       document.body.classList.remove("sp-on");
       left.hidden = right.hidden = inline.hidden = true;
-      stages.forEach((s) => s && s.destroy()); stages = [];
     } else {
       const one = view.kind === "one";
       const title = el("h3", "sp-title", one ? view.name : "All birds");
@@ -285,7 +260,7 @@
     }
     // Switching the side panels on or off changes the chart width: redraw
     if (was !== document.body.classList.contains("sp-on")) window.dispatchEvent(new Event("resize"));
-    requestAnimationFrame(() => { place(); if (view) mountStages(); });
+    requestAnimationFrame(place);
   }
 
   // Clicking a species name anywhere in the charts focuses the guide on it
@@ -306,14 +281,7 @@
   document.addEventListener("click", () => setTimeout(update, 0));
   window.addEventListener("hashchange", () => setTimeout(update, 0));
   window.addEventListener("scroll", () => requestAnimationFrame(place), { passive: true });
-  let resizeT, lastW = window.innerWidth;
-  window.addEventListener("resize", () => {
-    requestAnimationFrame(place);
-    // the side panels and the card swap at 1280px; remount the scene in whichever shows
-    if (Math.abs(window.innerWidth - lastW) < 2) return;
-    lastW = window.innerWidth;
-    clearTimeout(resizeT); resizeT = setTimeout(() => { if (shownKey) mountStages(); }, 250);
-  });
+  window.addEventListener("resize", () => requestAnimationFrame(place));
 
   // The dashboard script builds window.BY asynchronously; wait for it
   (function wait() { if (BYready()) update(true); else setTimeout(wait, 200); })();
