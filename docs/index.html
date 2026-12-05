@@ -38,7 +38,12 @@
         <a href="#sound" data-tab="sound">Sound</a>
         <a href="#migration" data-tab="migration">Migration</a>
         <a href="#weather" data-tab="weather">Weather</a>
-        <a href="#analyses" data-tab="analyses">Study analyses</a>
+        <a href="#visits-weather" data-tab="visits-weather">Visits and weather</a>
+        <a href="#phases" data-tab="phases">Phases</a>
+        <a href="#momentum" data-tab="momentum">Momentum</a>
+        <a href="#diversity" data-tab="diversity">Diversity</a>
+        <a href="#bouts" data-tab="bouts">Bouts</a>
+        <a href="#seed" data-tab="seed">Seed and side</a>
       </nav>
     </div>
 
@@ -161,10 +166,7 @@
       </div>
     </section>
 
-    <h2 class="group-title" id="sec-analyses" data-panel="analyses">Study analyses</h2>
-    <p class="sub group-sub">The analyses from the multi-site feeder study, recomputed for the site and date range above. Phase conditions match the shading used throughout. The Study tab keeps the original figures for presenting.</p>
-
-    <section class="card" data-panel="analyses">
+    <section class="card" data-panel="phases">
       <div class="card-head">
         <h2>All sites across study phases</h2>
         <p class="sub">Daily feeder visits from each site's daily summaries, one row per site, shaded by that site's own phases. Momentum fits are drawn on each extinction phase.</p>
@@ -176,7 +178,7 @@
       <div id="mb-chart" class="chart"></div>
     </section>
 
-    <section class="card" data-panel="analyses">
+    <section class="card" data-panel="momentum">
       <div class="card-head">
         <h2>Behavioral momentum</h2>
         <p class="sub">How fast visits fall off after food is removed, fitted for every extinction phase: B(t) = B&#8320;e<sup>&minus;bt</sup> and B(t) = B&#8320;e<sup>&minus;bt</sup> + c, where t is days since the extinction began. Higher b means faster extinction. Same method as the study: zero-visit days are left out of the fit.</p>
@@ -188,7 +190,7 @@
       <div id="bm-species" class="chart"></div>
     </section>
 
-    <section class="card" data-panel="analyses">
+    <section class="card" data-panel="diversity">
       <div class="card-head">
         <h2>Ecological diversity</h2>
         <p class="sub" id="div-sub"></p>
@@ -201,7 +203,7 @@
       </div>
     </section>
 
-    <section class="card" data-panel="analyses">
+    <section class="card" data-panel="visits-weather">
       <div class="card-head">
         <h2>Feeder visits and weather</h2>
         <p class="sub" id="vw-sub"></p>
@@ -215,7 +217,7 @@
       <div id="vw-species-chart" class="chart"></div>
     </section>
 
-    <section class="card" data-panel="analyses">
+    <section class="card" data-panel="bouts">
       <div class="card-head">
         <h2>Bout analysis</h2>
         <p class="sub">The time between consecutive feeder visits. On a log scale, a two-process pattern (quick revisits within a bout, longer gaps between bouts) shows up as two straight segments. Curves are fitted in log space.</p>
@@ -232,7 +234,7 @@
       </div>
     </section>
 
-    <section class="card" data-panel="analyses">
+    <section class="card" data-panel="seed">
       <div class="card-head">
         <h2>Seed and side preference</h2>
         <p class="sub" id="seed-sub"></p>
