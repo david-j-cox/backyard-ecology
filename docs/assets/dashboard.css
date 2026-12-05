@@ -94,6 +94,7 @@ select, .range button {
 .health .ok .dot { background: var(--good); }
 .health .late .dot { background: var(--warning); }
 .health .stale .dot { background: var(--critical); }
+.health .off .dot { background: var(--muted); }
 .health strong { color: var(--ink); font-weight: 600; }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }

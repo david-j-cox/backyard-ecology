@@ -245,15 +245,29 @@
   }
 
   // ---- data health ---------------------------------------------------------
+  // BirdCast's nightly migration estimates run only Mar 1 - Jun 15 and
+  // Aug 1 - Nov 15. Between seasons the feed stops on purpose, so a chip that
+  // counts days behind would look like a failure. Returns the restart date
+  // ("Mar 1") when today is off season and the data reached the season's end.
+  function birdcastOffSeason(last) {
+    const y = today.getUTCFullYear(), md = (today.getUTCMonth() + 1) * 100 + today.getUTCDate();
+    const inSeason = (md >= 301 && md <= 615) || (md >= 801 && md <= 1115);
+    if (inSeason || !last) return null;
+    const end = md > 1115 ? Date.UTC(y, 10, 15) : md < 301 ? Date.UTC(y - 1, 10, 15) : Date.UTC(y, 5, 15);
+    if (parse(last) < end - 7 * DAY) return null; // stopped well before the season ended: a real gap
+    return md > 615 && md < 801 ? "Aug 1" : "Mar 1";
+  }
+
   function renderHealth() {
     const ul = document.getElementById("health");
     ul.replaceChildren();
     const relevant = data.freshness.filter((s) => s.site === state.site);
     for (const s of relevant) {
+      const off = s.group.startsWith("BirdCast") ? birdcastOffSeason(s.last) : null;
       const behind = daysBehind(s.last);
       const li = document.createElement("li");
-      li.className = behind < STALE_LATE ? "ok" : behind < STALE_BAD ? "late" : "stale";
-      const status = behind < STALE_LATE ? "Current" : behind === Infinity ? "No data" : `${behind} days behind`;
+      li.className = off ? "off" : behind < STALE_LATE ? "ok" : behind < STALE_BAD ? "late" : "stale";
+      const status = off ? `Off season, resumes ${off}` : behind < STALE_LATE ? "Current" : behind === Infinity ? "No data" : `${behind} days behind`;
       const dot = document.createElement("span");
       dot.className = "dot";
       dot.setAttribute("aria-hidden", "true");
