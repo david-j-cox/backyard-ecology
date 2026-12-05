@@ -20,32 +20,33 @@
   </header>
 
   <main class="wrap">
-    <div class="filters" role="group" aria-label="Filters">
-      <label>Site
-        <select id="site"></select>
-      </label>
-      <div class="range" role="radiogroup" aria-label="Date range">
-        <button type="button" data-days="30">30 days</button>
-        <button type="button" data-days="90" aria-pressed="true">90 days</button>
-        <button type="button" data-days="365">1 year</button>
-        <button type="button" data-days="0">All</button>
+    <div class="control-bar" id="control-bar">
+      <div class="filters" role="group" aria-label="Filters">
+        <label>Site
+          <select id="site"></select>
+        </label>
+        <div class="range" role="radiogroup" aria-label="Date range">
+          <button type="button" data-days="30">30 days</button>
+          <button type="button" data-days="90" aria-pressed="true">90 days</button>
+          <button type="button" data-days="365">1 year</button>
+          <button type="button" data-days="0">All</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="phases"> Show study phases</label>
       </div>
-      <label class="toggle"><input type="checkbox" id="phases"> Show study phases</label>
+      <nav class="jump" aria-label="Jump to section">
+        <a href="#sec-feeder">Feeder</a>
+        <a href="#sec-sound">Sound</a>
+        <a href="#sec-migration">Migration</a>
+        <a href="#sec-weather">Weather</a>
+        <a href="#sec-species">Species</a>
+        <a href="#sec-analyses">Study analyses</a>
+      </nav>
     </div>
 
     <section aria-labelledby="health-h">
       <h2 id="health-h" class="visually-hidden">Data health</h2>
       <ul id="health" class="health"></ul>
     </section>
-
-    <nav class="jump" aria-label="Jump to section">
-      <a href="#sec-feeder">Feeder</a>
-      <a href="#sec-sound">Sound</a>
-      <a href="#sec-migration">Migration</a>
-      <a href="#sec-weather">Weather</a>
-      <a href="#sec-species">Species</a>
-      <a href="#sec-analyses">Study analyses</a>
-    </nav>
 
     <section id="phase-key" class="phase-key" aria-label="Study phases" hidden></section>
 
@@ -249,6 +250,15 @@
     <p class="footnote">Data updated <span id="generated"></span>. The migration map across US flyways is at <a href="dashboard_plots/interactive/all_flyways_total_birds.html">flyway heatmap</a>.</p>
   </main>
 
+  <script>
+    // Keep jump-link targets clear of the sticky control bar.
+    (function () {
+      var bar = document.getElementById("control-bar");
+      function pad() { document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 12) + "px"; }
+      pad(); window.addEventListener("resize", pad);
+      if (window.ResizeObserver) new ResizeObserver(pad).observe(bar);
+    })();
+  </script>
   <script src="assets/dashboard.js"></script>
   <script src="assets/analyses.js"></script>
 </body>

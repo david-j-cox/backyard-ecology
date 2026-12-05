@@ -249,3 +249,18 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .seed-key { grid-column: 1 / -1; margin: 0 0 4px; }
 .seed-key strong { color: var(--ink); }
+
+/* Site, date range, phases and jump links stay pinned while scrolling */
+.control-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--page); border-bottom: 1px solid var(--border);
+  margin: 0 -16px 16px; padding: 12px 16px 10px;
+}
+.control-bar .filters { margin: 0 0 8px; }
+.control-bar .jump { margin: 0; }
+@media (max-width: 759px) {
+  .control-bar { padding: 8px 16px; }
+  .control-bar .filters { gap: 8px 12px; }
+  .control-bar .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .control-bar .jump a { flex: none; }
+}
