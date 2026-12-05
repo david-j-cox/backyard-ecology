@@ -33,13 +33,12 @@
         </div>
         <label class="toggle"><input type="checkbox" id="phases"> Show study phases</label>
       </div>
-      <nav class="jump" aria-label="Jump to section">
-        <a href="#sec-feeder">Feeder</a>
-        <a href="#sec-sound">Sound</a>
-        <a href="#sec-migration">Migration</a>
-        <a href="#sec-weather">Weather</a>
-        <a href="#sec-species">Species</a>
-        <a href="#sec-analyses">Study analyses</a>
+      <nav class="section-tabs" aria-label="Sections">
+        <a href="#feeder" data-tab="feeder">Feeder</a>
+        <a href="#sound" data-tab="sound">Sound</a>
+        <a href="#migration" data-tab="migration">Migration</a>
+        <a href="#weather" data-tab="weather">Weather</a>
+        <a href="#analyses" data-tab="analyses">Study analyses</a>
       </nav>
     </div>
 
@@ -52,7 +51,7 @@
 
     <section class="tiles" id="tiles" aria-label="Summary"></section>
 
-    <section class="card" id="sec-feeder">
+    <section class="card" id="sec-feeder" data-panel="feeder">
       <div class="card-head">
         <h2>Feeder visits by species</h2>
         <p class="sub" id="feeder-sub"></p>
@@ -61,7 +60,7 @@
       <details class="table-view"><summary>Table</summary><div id="feeder-table"></div></details>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="feeder">
       <div class="card-head">
         <h2>Feeder visits by time of day</h2>
         <p class="sub" id="hour-sub">Each cell is one hour of one day. Stronger color means more visits.</p>
@@ -73,7 +72,7 @@
       <div id="hour-chart" class="chart"></div>
     </section>
 
-    <section class="card" id="sec-sound">
+    <section class="card" id="sec-sound" data-panel="sound">
       <div class="card-head">
         <h2>What the microphones heard</h2>
         <p class="sub">BirdWeather detections per day at the study site and across the county, with BirdCast's estimate of birds migrating overhead each night.</p>
@@ -86,7 +85,7 @@
       <div id="migration-chart" class="chart short"></div>
     </section>
 
-    <section class="card" id="sec-migration">
+    <section class="card" id="sec-migration" data-panel="migration">
       <div class="card-head">
         <h2>Migration overhead</h2>
         <p class="sub">BirdCast's radar estimates of birds flying over each study site's county at night. All sites share one scale.</p>
@@ -101,7 +100,7 @@
       </div>
     </section>
 
-    <section class="card" id="sec-weather">
+    <section class="card" id="sec-weather" data-panel="weather">
       <div class="card-head">
         <h2>Backyard weather</h2>
         <p class="sub" id="weather-sub"></p>
@@ -114,7 +113,7 @@
       <div id="wind-chart" class="chart short"></div>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="weather">
       <div class="card-head">
         <h2>Bird activity and weather</h2>
         <p class="sub">One dot per day in the selected range. The correlation (r) measures how closely the two move together; it does not show cause.</p>
@@ -133,7 +132,7 @@
       </div>
     </section>
 
-    <section class="card" id="sec-species">
+    <section class="card" id="sec-species" data-panel="sound">
       <div class="card-head">
         <h2>Species heard at the study site</h2>
         <p class="sub" id="species-sub"></p>
@@ -143,7 +142,7 @@
       <details class="table-view"><summary>Table</summary><div id="species-table" class="table-wrap"></div></details>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="migration">
       <div class="card-head">
         <h2>Species that track migration</h2>
         <p class="sub" id="track-sub"></p>
@@ -162,10 +161,10 @@
       </div>
     </section>
 
-    <h2 class="group-title" id="sec-analyses">Study analyses</h2>
+    <h2 class="group-title" id="sec-analyses" data-panel="analyses">Study analyses</h2>
     <p class="sub group-sub">The analyses from the multi-site feeder study, recomputed for the site and date range above. Phase conditions match the shading used throughout. The Study tab keeps the original figures for presenting.</p>
 
-    <section class="card">
+    <section class="card" data-panel="analyses">
       <div class="card-head">
         <h2>All sites across study phases</h2>
         <p class="sub">Daily feeder visits from each site's daily summaries, one row per site, shaded by that site's own phases. Momentum fits are drawn on each extinction phase.</p>
@@ -177,7 +176,7 @@
       <div id="mb-chart" class="chart"></div>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="analyses">
       <div class="card-head">
         <h2>Behavioral momentum</h2>
         <p class="sub">How fast visits fall off after food is removed, fitted for every extinction phase: B(t) = B&#8320;e<sup>&minus;bt</sup> and B(t) = B&#8320;e<sup>&minus;bt</sup> + c, where t is days since the extinction began. Higher b means faster extinction. Same method as the study: zero-visit days are left out of the fit.</p>
@@ -189,7 +188,7 @@
       <div id="bm-species" class="chart"></div>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="analyses">
       <div class="card-head">
         <h2>Ecological diversity</h2>
         <p class="sub" id="div-sub"></p>
@@ -202,7 +201,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="analyses">
       <div class="card-head">
         <h2>Feeder visits and weather</h2>
         <p class="sub" id="vw-sub"></p>
@@ -216,7 +215,7 @@
       <div id="vw-species-chart" class="chart"></div>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="analyses">
       <div class="card-head">
         <h2>Bout analysis</h2>
         <p class="sub">The time between consecutive feeder visits. On a log scale, a two-process pattern (quick revisits within a bout, longer gaps between bouts) shows up as two straight segments. Curves are fitted in log space.</p>
@@ -233,7 +232,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" data-panel="analyses">
       <div class="card-head">
         <h2>Seed and side preference</h2>
         <p class="sub" id="seed-sub"></p>
@@ -261,5 +260,6 @@
   </script>
   <script src="assets/dashboard.js"></script>
   <script src="assets/analyses.js"></script>
+  <script src="assets/section-tabs.js"></script>
 </body>
 </html>

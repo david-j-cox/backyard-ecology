@@ -151,8 +151,8 @@ def create_simple_dashboard():
         if not cards:
             continue
         sec_id = f"section-{i + 1}"
-        toc.append(f'<li><a href="#{sec_id}">{escape(section_title)}</a> <span>{len(cards)}</span></li>')
-        body.append(f'<section class="study-section" id="{sec_id}"><h2>{escape(section_title)}</h2>{"".join(cards)}</section>')
+        toc.append(f'<a href="#{sec_id}" data-tab="{sec_id}">{escape(section_title)} <span>{len(cards)}</span></a>')
+        body.append(f'<section class="study-section" id="{sec_id}" data-panel="{sec_id}"><h2>{escape(section_title)}</h2>{"".join(cards)}</section>')
         for name, _ in figs:
             if name not in plots:
                 print(f"Warning: Plot '{name}' not found in saved plots")
@@ -177,10 +177,11 @@ def create_simple_dashboard():
   </header>
   <main class="wrap study">
     <p class="sub">Figures from the multi-site feeder study, regenerated with each daily update on {datetime.now().strftime('%Y-%m-%d')}. Each figure has a direct link for sharing and a full-screen view for presenting.</p>
-    <nav class="toc" aria-label="Contents"><ol>{''.join(toc)}</ol></nav>
+    <nav class="section-tabs" aria-label="Sections">{''.join(toc)}</nav>
     {''.join(body)}
   </main>
   <script>{PAGE_SCRIPT}</script>
+  <script src="assets/section-tabs.js"></script>
 </body>
 </html>
 """
