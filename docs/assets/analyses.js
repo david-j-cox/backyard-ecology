@@ -776,13 +776,24 @@
     const birds = d3.groups(daily.filter((r) => (byTime || r.species !== SQUIRREL) && !/^unidentified/i.test(r.species)), (r) => r.species)
       .filter(([, v]) => v.length >= (byTime ? 3 : 5)).sort((a, b) => d3.ascending(a[0], b[0]));
     const maxY = (d3.max(daily, (r) => Math.abs(r.ratio)) || 0) + 3;
-    const x0 = d3.utcDay.offset(d3.min(daily, (r) => r.d), byTime ? -1 : -4), x1 = d3.utcDay.offset(d3.max(daily, (r) => r.d), byTime ? 2 : 14);
+    // Side time only starts on 2026-11-05, which can fall inside one phase and
+    // leave no change line at all. Show the change that started the current
+    // phase (if it is in the date range), so the chart says when the feeders
+    // were last set up this way.
+    const dmin = d3.min(daily, (r) => r.d);
+    const priorPhases = BY.phases.filter((p) => p.site === JAX && p.d <= dmin).sort((a, b) => a.d - b.d);
+    const prior = byTime && !transitions.length && priorPhases.length && priorPhases.at(-1).d >= dom[0] ? priorPhases.at(-1) : null;
+    const before = prior && priorPhases.length > 1 ? priorPhases.at(-2) : null;
+    const priorLine = prior ? [{ d: prior.d, solid: /extinction|removed/i.test(before?.description || "") }] : [];
+    const x0 = prior ? d3.utcDay.offset(prior.d, -3) : d3.utcDay.offset(dmin, byTime ? -1 : -4), x1 = d3.utcDay.offset(d3.max(daily, (r) => r.d), byTime ? 2 : 14);
+    if (prior && phs.length) phs[0].start = prior.d;
     sub.textContent = (BY.state.site === JAX ? "" : (byTime ? "Side time is" : "Pecks are") + " recorded at Jacksonville only, so this shows Jacksonville. ") +
       (byTime
         ? "Each point is one day: ln((seconds on left + 1) / (seconds on right + 1)), from where the bird's head was in Birdfy clips (scored from 2026-11-05). Above zero, more time on the left feeder. "
         : "Each point is one day: ln((left pecks + 1) / (right pecks + 1)). Above zero, more pecks on the left feeder. ") +
       "Letters give the seed on each side for each phase: top for the left feeder, bottom for the right. " +
-      "Solid lines mark changes where a side had no seed; dashed lines mark other seed changes.";
+      "Solid lines mark changes where a side had no seed; dashed lines mark other seed changes." +
+      (prior ? ` No feeder change at Jacksonville since ${BY.fmtDate(prior.d)} (${prior.description}${before ? `, after ${before.description}` : ""}); side times start ${BY.fmtDate(dmin)}.` : "");
 
     const key = document.createElement("div");
     key.className = "legend seed-key";
@@ -809,6 +820,9 @@
           Plot.ruleY([0], { stroke: BY.css("--axis") }),
           Plot.ruleX(transitions.filter((t) => t.solid), { x: "d", stroke: muted, strokeWidth: 1.5 }),
           Plot.ruleX(transitions.filter((t) => !t.solid), { x: "d", stroke: muted, strokeWidth: 1, strokeDasharray: "4,3" }),
+          Plot.ruleX(priorLine.filter((t) => t.solid), { x: "d", stroke: muted, strokeWidth: 1.5 }),
+          Plot.ruleX(priorLine.filter((t) => !t.solid), { x: "d", stroke: muted, strokeWidth: 1, strokeDasharray: "4,3" }),
+          Plot.text(priorLine, { x: "d", y: -0.62 * maxY, text: (t) => d3.utcFormat("%b %-d")(t.d), dx: 3, textAnchor: "start", fill: muted, fontSize: 10 }),
           Plot.text(lettersFor, { x: "d", y: "y", text: "t", fill: BY.css("--ink-2"), fontWeight: 600, fontSize: 12 }),
           Plot.line(rows, { x: "d", y: "ratio", z: (r) => seg(r.d), stroke: ink, strokeWidth: 1 }),
           Plot.dot(rows, { x: "d", y: "ratio", r: 2.5, fill: ink,

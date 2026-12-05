@@ -307,6 +307,21 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .sp-tip { margin-top: 14px; }
 .sp-reopen { font-size: 13px; cursor: pointer; }
 .sp-inline { display: none; }
+.sp-stage { margin: 4px 0 6px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.sp-stage canvas { display: block; }
+.sp-back, .sp-link { font: inherit; font-size: 12px; cursor: pointer; }
+.sp-back { margin: 0 0 8px; padding: 2px 10px; }
+.sp-link { background: none; border: 0; padding: 0; color: var(--accent); text-align: left; }
+.sp-link:hover { text-decoration: underline; }
+.sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sp-tile {
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0 0 6px; cursor: pointer;
+  background: var(--page); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; text-align: left; font: inherit;
+}
+.sp-tile:hover { border-color: var(--accent); }
+.sp-tile img, .sp-tile-blank { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--grid); }
+.sp-tile-name { font-size: 12px; color: var(--ink); padding: 0 7px; line-height: 1.25; }
+.sp-tile-n { font-size: 11px; color: var(--muted); padding: 0 7px; }
 @media (min-width: 1280px) {
   body.sp-on main.wrap { max-width: min(1180px, calc(100vw - 2 * var(--sp-w) - 64px)); }
 }
@@ -321,6 +336,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .sp-inline .sp-facts-list { grid-template-columns: auto 1fr auto 1fr; column-gap: 14px; font-size: 13px; }
   .sp-inline .sp-about { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
   .sp-inline .sp-tip { display: none; }
+  .sp-inline.sp-inline-all .sp-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); max-height: 270px; overflow-y: auto; }
+  body.sp-on .sp-inline.sp-inline-all:not([hidden]) { grid-template-columns: minmax(220px, 1.1fr) 1fr; }
 }
 @media (max-width: 600px) {
   body.sp-on .sp-inline:not([hidden]) { grid-template-columns: 1fr; }
