@@ -163,6 +163,9 @@ jobs:
           python dashboard_update.py
           python export_dashboard_data.py
           python export_analyses.py
+          # Photos and facts for any species new to the dashboard (looks up
+          # only names it has not seen; a failure must not block the update)
+          python species_info.py || echo "WARNING: species_info.py failed"
 
       - name: Commit and push changes
         run: |

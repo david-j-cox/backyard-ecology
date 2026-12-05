@@ -278,3 +278,50 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .section-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .section-tabs a { flex: none; }
 }
+
+/* Species guide (assets/species-panel.js): photos left, facts right on wide
+   screens; one card above the charts on narrower ones */
+:root { --sp-w: clamp(220px, calc((100vw - 1180px) / 2 - 28px), 300px); }
+.sp-side {
+  position: fixed; z-index: 15; width: var(--sp-w); max-height: calc(100vh - 140px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  font-size: 13px; color: var(--ink-2); scrollbar-width: thin;
+}
+.sp-side h3, .sp-inline h3 { font-size: 16px; color: var(--ink); margin: 0; }
+.sp-title { margin-bottom: 10px !important; }
+.sp-photo { margin: 0 0 12px; }
+.sp-photo img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--grid); }
+.sp-photo figcaption { margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--muted); display: flex; flex-direction: column; gap: 1px; }
+.sp-cap { color: var(--ink-2); }
+.sp-credit { color: var(--muted); text-decoration: none; }
+.sp-credit:hover { text-decoration: underline; }
+.sp-head { position: relative; padding-right: 44px; margin-bottom: 8px; }
+.sp-sci { font-style: italic; margin: 2px 0 0; color: var(--muted); }
+.sp-close { position: absolute; top: 0; right: 0; font-size: 11px; padding: 2px 8px; cursor: pointer; }
+.sp-side h4, .sp-inline h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+.sp-facts-list { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }
+.sp-facts-list dt { color: var(--muted); }
+.sp-facts-list dd { margin: 0; color: var(--ink); text-align: right; }
+.sp-about { margin: 0; line-height: 1.5; }
+.sp-source, .sp-tip { font-size: 11px; color: var(--muted); margin: 6px 0 0; }
+.sp-tip { margin-top: 14px; }
+.sp-reopen { font-size: 13px; cursor: pointer; }
+.sp-inline { display: none; }
+@media (min-width: 1280px) {
+  body.sp-on main.wrap { max-width: min(1180px, calc(100vw - 2 * var(--sp-w) - 64px)); }
+}
+@media (max-width: 1279px) {
+  .sp-side { display: none; }
+  body.sp-on .sp-inline:not([hidden]) { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 18px; }
+  .sp-inline-photos { display: flex; flex-direction: column; }
+  .sp-inline-photos .sp-photo:nth-child(n+2) { display: none; }
+  .sp-inline .sp-photo img { max-height: 200px; object-fit: cover; }
+  .sp-inline .sp-photo { margin: 0; }
+  .sp-inline h4 { margin: 8px 0 4px; }
+  .sp-inline .sp-facts-list { grid-template-columns: auto 1fr auto 1fr; column-gap: 14px; font-size: 13px; }
+  .sp-inline .sp-about { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+  .sp-inline .sp-tip { display: none; }
+}
+@media (max-width: 600px) {
+  body.sp-on .sp-inline:not([hidden]) { grid-template-columns: 1fr; }
+}

@@ -32,6 +32,7 @@
           <button type="button" data-days="0">All</button>
         </div>
         <label class="toggle"><input type="checkbox" id="phases"> Show study phases</label>
+        <button type="button" id="sp-reopen" class="sp-reopen" hidden>Show species guide</button>
       </div>
       <nav class="section-tabs" aria-label="Sections">
         <a href="#feeder" data-tab="feeder">Feeder</a>
@@ -55,6 +56,8 @@
     <section id="phase-key" class="phase-key" aria-label="Study phases" hidden></section>
 
     <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+    <section id="sp-inline" class="card sp-inline" aria-label="Species guide" hidden></section>
 
     <section class="card" id="sec-feeder" data-panel="feeder">
       <div class="card-head">
@@ -250,6 +253,8 @@
 
     <p class="footnote">Data updated <span id="generated"></span>. The migration map across US flyways is at <a href="dashboard_plots/interactive/all_flyways_total_birds.html">flyway heatmap</a>.</p>
   </main>
+  <aside id="sp-photos" class="sp-side" aria-label="Species photos" hidden></aside>
+  <aside id="sp-facts" class="sp-side" aria-label="Species facts" hidden></aside>
 
   <script>
     // Keep jump-link targets clear of the sticky control bar.
@@ -263,5 +268,6 @@
   <script src="assets/dashboard.js"></script>
   <script src="assets/analyses.js"></script>
   <script src="assets/section-tabs.js"></script>
+  <script src="assets/species-panel.js"></script>
 </body>
 </html>
