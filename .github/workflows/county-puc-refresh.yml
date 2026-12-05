@@ -26,8 +26,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # About 35 s per county-day of fetching plus a full parquet rewrite per
-    # day; a 45-day catch-up takes a few hours, a normal night a few minutes
+    # About 35 s per county-day of fetching; the parquet is rewritten every 15
+    # county-days and at the end. A 45-day catch-up takes a few hours, a
+    # normal night about 10 minutes.
     timeout-minutes: 330
     steps:
       - name: Checkout
@@ -54,9 +55,21 @@ jobs:
 
       - name: Refresh county detections
         working-directory: scripts_notebooks
+        # Leaves time for the upload step to save what was fetched
+        timeout-minutes: 300
         env:
           LOOKBACK_DAYS: ${{ github.event.inputs.lookback_days || '45' }}
         run: |
+          # The Nov 24 and Nov 28 runs died with "runner lost communication"
+          # and no logs, which usually means the VM ran out of memory. Log
+          # memory and disk into this step's live output every minute so the
+          # next failure leaves evidence.
+          ( while true; do
+              echo "[resources] $(date -u +%T) $(free -m | awk '/Mem:/ {print "mem used " $3 " MB of " $2 ", available " $7}') | disk $(df -h . | awk 'NR==2 {print $4 " free"}')"
+              sleep 60
+            done ) &
+          MONITOR=$!
+          trap 'kill $MONITOR' EXIT
           FROM_DATE="$(date -u -d "${LOOKBACK_DAYS} days ago" +%F)"
           python -u birdweather.py --from "$FROM_DATE" --to "$(date -u +%F)" --lookback "$LOOKBACK_DAYS"
 

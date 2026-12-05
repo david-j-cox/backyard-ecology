@@ -275,6 +275,10 @@ def dedupe(df):
 # If we have at least this fraction of the API's totalCount, the day is considered complete.
 COMPLETENESS_RATIO = 0.95
 
+# Rewrite the data file after this many fetched county-days, so a long
+# catch-up that dies part way keeps most of its work.
+CHECKPOINT_DAYS = 15
+
 
 def parse_args():
     ap = argparse.ArgumentParser(description="Download BirdWeather detections for Duval County (FL), St Johns County (FL), and Essex County (NJ).")
@@ -290,45 +294,59 @@ def parse_args():
     return ap.parse_args()
 
 
-def get_existing_daily_counts(filepath):
-    """Return {(county, date): row_count} from existing parquet."""
+def log_memory(label):
+    """Print this process's resident memory, so a CI out-of-memory kill leaves a trail."""
+    try:
+        import resource
+        peak_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        # ru_maxrss is KB on Linux, bytes on macOS
+        peak_mb = peak_kb / 1024 if os.uname().sysname == "Linux" else peak_kb / 1024 / 1024
+        print(f"  [memory] {label}: peak RSS {peak_mb:,.0f} MB", flush=True)
+    except Exception:
+        pass
+
+
+def load_existing(filepath):
+    """Read the parquet once; returns (df with a _date column, {(county, date): rows})."""
     if not filepath.exists():
-        return {}
+        return None, {}
     df = pd.read_parquet(filepath)
     df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
     df["_date"] = df["timestamp"].dt.date
-    return df.groupby(["county", "_date"]).size().to_dict()
+    return df, df.groupby(["county", "_date"]).size().to_dict()
 
 
-def replace_county_day(filepath, county, day, new_df):
+def merge_fetched(base, fetched):
     """
-    Swap a county+date's rows for freshly fetched ones in a single rewrite.
+    Swap each fetched county+date's rows into base in one pass.
 
-    The old data is only dropped once new_df is in hand, so a failed or
-    interrupted fetch leaves the existing rows untouched rather than deleting
-    them and then dying before the replacement arrives.
+    base is the in-memory frame from load_existing (or None); fetched maps
+    (county, date) -> freshly fetched DataFrame. Old rows for a day are only
+    dropped here, once the replacement is already in hand, so a failed fetch
+    never deletes data. Returns the merged frame with a _date column.
     """
-    filepath = Path(filepath)
+    if not fetched:
+        return base
     # Normalize here rather than trusting the caller: concatenating a datetime
     # timestamp column onto a string one yields object dtype, which pyarrow
     # refuses to write, and the whole day's fetch would be lost.
-    new_df = convert_dates(new_df.copy())
-
-    if not filepath.exists():
-        write_parquet_atomic(new_df, filepath)
-        return
-
-    df = pd.read_parquet(filepath)
-    df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce", utc=True)
-    df["_date"] = df["timestamp"].dt.date
-    mask = (df["county"] == county) & (df["_date"] == day)
+    new = pd.concat([convert_dates(d.copy()) for d in fetched.values()], ignore_index=True)
+    new["timestamp"] = pd.to_datetime(new["timestamp"], errors="coerce", utc=True)
+    new["_date"] = new["timestamp"].dt.date
+    if base is None:
+        return dedupe(new)
+    keys = pd.MultiIndex.from_tuples(list(fetched.keys()))
+    mask = pd.MultiIndex.from_arrays([base["county"], base["_date"]]).isin(keys)
     removed = int(mask.sum())
-    if removed > 0:
-        print(f"  Replacing {removed:,} incomplete rows for {county} on {day}")
+    if removed:
+        print(f"  Replacing {removed:,} existing rows across {len(fetched)} county-days")
+    kept = base[~mask]
+    del base
+    return dedupe(pd.concat([kept, new], ignore_index=True))
 
-    kept = df[~mask].drop(columns=["_date"])
-    combined = dedupe(pd.concat([kept, new_df], ignore_index=True))
-    write_parquet_atomic(combined, filepath)
+
+def save(df, filepath):
+    write_parquet_atomic(df.drop(columns=["_date"]), filepath)
 
 
 def fetch_one_day(county_key, bbox, day, page_size=500, max_retries=3):
@@ -467,8 +485,12 @@ def main():
         print("FORCE mode: repulling all days regardless of existing counts")
     print()
 
-    # Scan existing data to figure out what needs pulling
-    existing_counts = get_existing_daily_counts(output_file)
+    # Read the data file once; every fetched day is merged in memory and the
+    # file is rewritten only at checkpoints and at the end. Rewriting the full
+    # (18M+ row) file after every day was slow and the memory peaks are the
+    # likely cause of the "runner lost communication" failures.
+    data, existing_counts = load_existing(output_file)
+    log_memory("after loading existing data")
     if existing_counts:
         n_counties = len(set(c for c, _ in existing_counts))
         n_days = len(existing_counts)
@@ -476,60 +498,77 @@ def main():
     else:
         print("No existing data found, starting fresh")
 
+    pending = {}
+
+    def flush(reason):
+        nonlocal data, pending
+        if not pending:
+            return
+        print(f"\n  Saving {len(pending)} fetched county-days ({reason})", flush=True)
+        data = merge_fetched(data, pending)
+        save(data, output_file)
+        pending = {}
+        log_memory(f"after save ({reason})")
+
     total_fetched = 0
     total_skipped = 0
     failed_days = []
 
-    for county_key, bbox in COUNTY_BBOXES.items():
-        # For existing counties, only go back to the lookback window + any gaps.
-        # For new counties (no data at all), use the full --from date.
-        county_has_data = any(c == county_key for c, _ in existing_counts)
-        if county_has_data and not args.force:
-            # Find earliest date to scan: the later of --from or the oldest existing date
-            county_dates = [d for c, d in existing_counts if c == county_key]
-            county_start = max(start, min(county_dates))
-        else:
-            county_start = start
-
-        days_to_fetch = find_days_to_fetch(
-            county_key, bbox, existing_counts, county_start, end, args.lookback, args.force
-        )
-
-        if not days_to_fetch:
-            print(f"\n=== {county_key}: up to date, nothing to fetch ===")
-            total_skipped += 1
-            continue
-
-        print(f"\n=== {county_key}: {len(days_to_fetch)} days to fetch ===")
-
-        for day in days_to_fetch:
-            existing = existing_counts.get((county_key, day), 0)
-            if existing > 0:
-                status = f"(replacing: {existing} rows)"
+    try:
+        for county_key, bbox in COUNTY_BBOXES.items():
+            # For existing counties, only go back to the lookback window + any gaps.
+            # For new counties (no data at all), use the full --from date.
+            county_has_data = any(c == county_key for c, _ in existing_counts)
+            if county_has_data and not args.force:
+                # Find earliest date to scan: the later of --from or the oldest existing date
+                county_dates = [d for c, d in existing_counts if c == county_key]
+                county_start = max(start, min(county_dates))
             else:
-                status = "(missing)"
-            print(f"\n  {county_key} {day} {status}")
+                county_start = start
 
-            df = fetch_one_day(county_key, bbox, day, page_size=args.page_size)
+            days_to_fetch = find_days_to_fetch(
+                county_key, bbox, existing_counts, county_start, end, args.lookback, args.force
+            )
 
-            if df is None:
-                # Fetch failed. Existing rows are left in place -- the next run
-                # re-checks this day against the API and repulls if still short.
-                failed_days.append((county_key, day))
+            if not days_to_fetch:
+                print(f"\n=== {county_key}: up to date, nothing to fetch ===")
+                total_skipped += 1
                 continue
 
-            if df.empty:
-                # find_days_to_fetch already skips days the API reports as
-                # empty, so an empty result here means the API disagreed with
-                # itself. Keep what we have rather than dropping the day.
-                print(f"  No detections for {county_key} on {day}")
-                continue
+            print(f"\n=== {county_key}: {len(days_to_fetch)} days to fetch ===")
 
-            print(f"  Fetched {len(df):,} detections for {county_key} on {day}")
-            replace_county_day(output_file, county_key, day, df)
-            total_fetched += len(df)
+            for day in days_to_fetch:
+                existing = existing_counts.get((county_key, day), 0)
+                if existing > 0:
+                    status = f"(replacing: {existing} rows)"
+                else:
+                    status = "(missing)"
+                print(f"\n  {county_key} {day} {status}")
 
-            time.sleep(1)
+                df = fetch_one_day(county_key, bbox, day, page_size=args.page_size)
+
+                if df is None:
+                    # Fetch failed. Existing rows are left in place -- the next run
+                    # re-checks this day against the API and repulls if still short.
+                    failed_days.append((county_key, day))
+                    continue
+
+                if df.empty:
+                    # find_days_to_fetch already skips days the API reports as
+                    # empty, so an empty result here means the API disagreed with
+                    # itself. Keep what we have rather than dropping the day.
+                    print(f"  No detections for {county_key} on {day}")
+                    continue
+
+                print(f"  Fetched {len(df):,} detections for {county_key} on {day}")
+                pending[(county_key, day)] = df
+                total_fetched += len(df)
+                if len(pending) >= CHECKPOINT_DAYS:
+                    flush("checkpoint")
+
+                time.sleep(1)
+    finally:
+        flush("end of run")
 
     # Summary
     print("\n" + "=" * 50)
@@ -543,11 +582,11 @@ def main():
     else:
         print(f"  No failures.")
 
-    if output_file.exists():
-        final_df = pd.read_parquet(output_file)
-        print(f"\nFinal file: {len(final_df):,} total rows")
-        if "county" in final_df.columns:
-            print(f"  Counties: {sorted(final_df['county'].unique())}")
+    if data is not None:
+        print(f"\nFinal file: {len(data):,} total rows")
+        if "county" in data.columns:
+            print(f"  Counties: {sorted(data['county'].unique())}")
+    log_memory("end")
 
 if __name__ == "__main__":
     main()
