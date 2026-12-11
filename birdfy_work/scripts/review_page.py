@@ -53,8 +53,8 @@ nav .day{padding:8px 12px 4px;font-weight:600;color:var(--muted);font-size:12px;
 nav a{display:flex;justify-content:space-between;padding:5px 12px;color:var(--ink);text-decoration:none;cursor:pointer}
 nav a.cur{background:#e8efff}nav a .st{font-size:12px;color:var(--muted)}nav a .st.done{color:var(--ok)}nav a .st.edited{color:var(--edit)}
 section{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px;height:100%}
-section>div:first-child{flex:1 1 0;min-height:320px;display:flex;flex-direction:column}
-.vid{position:relative;background:#000;border-radius:8px;overflow:hidden;flex:1 1 0;min-height:0}.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+section>div:first-child{flex:0 1 auto;min-height:320px;display:flex;flex-direction:column}
+.vid{position:relative;background:#000;border-radius:8px;overflow:hidden;width:100%;aspect-ratio:2304/1296;flex:0 1 auto;min-height:0}.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .vid .mid{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(0,220,255,.8);pointer-events:none}
 .vid .lab{position:absolute;top:6px;padding:2px 6px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);border-radius:4px}
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.ctl .t{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto}
