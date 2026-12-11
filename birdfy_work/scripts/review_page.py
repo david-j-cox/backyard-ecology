@@ -52,23 +52,26 @@ nav{overflow:auto;border-right:1px solid var(--line);background:var(--card)}
 nav .day{padding:8px 12px 4px;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase}
 nav a{display:flex;justify-content:space-between;padding:5px 12px;color:var(--ink);text-decoration:none;cursor:pointer}
 nav a.cur{background:#e8efff}nav a .st{font-size:12px;color:var(--muted)}nav a .st.done{color:var(--ok)}nav a .st.edited{color:var(--edit)}
-section{overflow:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:16px;align-content:start}
-.vid{position:relative;background:#000;border-radius:8px;overflow:hidden}.vid video{width:100%;display:block}
+section{overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px;height:100%}
+section>div:first-child{flex:1 1 0;min-height:320px;display:flex;flex-direction:column}
+.vid{position:relative;background:#000;border-radius:8px;overflow:hidden;flex:1 1 0;min-height:0}.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .vid .mid{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(0,220,255,.8);pointer-events:none}
 .vid .lab{position:absolute;top:6px;padding:2px 6px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);border-radius:4px}
-.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.ctl .t{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
-.card h2{font-size:15px;margin:0 0 8px}.meta{color:var(--muted);font-size:12px;margin-bottom:8px}
-.ind{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.ind:first-of-type{border-top:0;margin-top:0;padding-top:0}
-.ind h3{font-size:13px;margin:0 0 6px;display:flex;justify-content:space-between}
-.grid{display:grid;grid-template-columns:110px 1fr 90px;gap:4px 8px;align-items:center}
-.grid .ours{color:var(--muted);font-size:12px;text-align:right}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.ctl .t{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto}
+.card{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.card h2{font-size:14px;margin:0;display:inline}.meta{color:var(--muted);font-size:12px;display:inline;margin-left:10px}
+.ind{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.ind h3{font-size:13px;margin:0 0 2px;display:flex;gap:10px;align-items:baseline}.ind h3 .ours{color:var(--muted);font-size:12px;font-weight:400}
+.grid{display:grid;grid-template-columns:150px minmax(180px,2fr) repeat(4,minmax(90px,1fr));gap:2px 12px;align-items:end}
+.grid .who{font-weight:600;font-size:13px;align-self:center}.grid .who small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.sub{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:3px 0 0 162px}
+.f label{display:block;font-size:11px;color:var(--muted)}.f .ours{display:block;font-size:11px;color:var(--muted);margin-top:1px}
 input,textarea{font:inherit;width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:5px}
 input.changed{background:var(--warn);border-color:var(--edit)}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.chip{font-size:12px;padding:1px 6px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#f3f5f8}
-details{margin-top:6px;color:var(--muted);font-size:12px}
-.actions{display:flex;gap:8px;margin-top:12px;align-items:center}.actions .s{color:var(--muted);font-size:12px}
-.help{font-size:12px;color:var(--muted);margin-top:8px}kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px;background:#fff}
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px}.chip{font-size:12px;padding:1px 6px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#f3f5f8}
+details{color:var(--muted);font-size:12px}details[open]{flex-basis:100%}
+.actions{display:flex;gap:8px;margin-top:8px;align-items:center}.actions .cmt{flex:1}.actions .s{color:var(--muted);font-size:12px}
+.help{font-size:12px;color:var(--muted);margin-top:4px}kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px;background:#fff}
 </style></head><body>
 <header><h1>Birdfy clip review __RANGE__</h1><span id="prog"></span><span class="sp"></span>
 <button onclick="exportCsv()" class="primary">Export CSV</button></header>
@@ -86,21 +89,21 @@ function renderNav(){let h="",day="",done=0;CLIPS.forEach((c,i)=>{if(c.date!==da
  document.getElementById("nav").innerHTML=h;document.getElementById("prog").textContent=`${done} of ${CLIPS.length} reviewed`;}
 function go(i){cur=Math.max(0,Math.min(CLIPS.length-1,i));render();}
 function fieldRow(ci,ri,f,ours,val,extra){const ch=String(val).trim()!==String(ours).trim();
- return `<label>${LABEL[f]}</label><input class="${ch&&!extra?"changed":""}" value="${String(val).replace(/"/g,"&quot;")}" oninput="setv(${ci},${ri},'${f}',this.value,${extra})"><span class="ours">${extra?"":"ours: "+(ours===""?"blank":ours)}</span>`;}
+ return `<div class="f"><label>${LABEL[f]}</label><input class="${ch&&!extra?"changed":""}" value="${String(val).replace(/"/g,"&quot;")}" oninput="setv(${ci},${ri},'${f}',this.value,${extra})"><span class="ours">${extra?"&nbsp;":"ours: "+(ours===""?"blank":ours)}</span></div>`;}
 function render(){const c=CLIPS[cur],s=st(c);let h=`<div><div class="vid"><video id="v" src="clips/${c.clip}" controls preload="auto"></video><div class="mid"></div>
  <span class="lab" style="left:6px">image-left = FEEDER RIGHT</span><span class="lab" style="right:6px">image-right = FEEDER LEFT</span></div>
  <div class="ctl"><button onclick="step(-1)">&#9664; frame</button><button onclick="step(1)">frame &#9654;</button>
- <button onclick="rate(0.25)">0.25x</button><button onclick="rate(0.5)">0.5x</button><button onclick="rate(1)">1x</button><span class="t" id="t"></span></div>
- <div class="help"><kbd>space</kbd> play/pause &nbsp;<kbd>,</kbd>/<kbd>.</kbd> frame back/forward &nbsp;<kbd>[</kbd>/<kbd>]</kbd> previous/next clip &nbsp;<kbd>Enter</kbd> confirm or save and go to next. Click a peck time to jump there. The cyan line is the side boundary.</div></div>
+ <button onclick="rate(0.25)">0.25x</button><button onclick="rate(0.5)">0.5x</button><button onclick="rate(1)">1x</button>
+ <span class="help" style="margin:0 0 0 8px"><kbd>space</kbd> play/pause &nbsp;<kbd>,</kbd>/<kbd>.</kbd> frame back/forward &nbsp;<kbd>[</kbd>/<kbd>]</kbd> previous/next clip &nbsp;<kbd>Enter</kbd> confirm or save and go to next. Click a peck time to jump there. The cyan line is the side boundary.</span><span class="t" id="t"></span></div></div>
  <div class="card"><h2>${c.clip}</h2><div class="meta">${c.date} ${c.start} &middot; ${c.dur.toFixed(1)} s</div>`;
- c.rows.forEach((r,ri)=>{const v=s.rows[ri];h+=`<div class="ind"><h3><span>Animal ${r.individual}</span><span class="ours">${r.confidence} confidence</span></h3><div class="grid">`;
+ c.rows.forEach((r,ri)=>{const v=s.rows[ri];h+=`<div class="ind"><div class="grid"><div class="who">Animal ${r.individual}<small>${r.confidence} confidence</small></div>`;
   FIELDS.forEach(f=>h+=fieldRow(cur,ri,f,r[f],v[f],false));h+=`</div>`;
-  const pts=(r.peck_times_s||"").split(";").filter(x=>x.trim());if(pts.length)h+=`<div class="chips">${pts.map(p=>`<span class="chip" onclick="seek(${parseFloat(p)})">${parseFloat(p).toFixed(2)} s</span>`).join("")}</div>`;
-  h+=`<details><summary>our notes${r.peck_range?" (peck range "+r.peck_range+")":""}</summary><p>${r.notes||""}</p><p><b>Side time:</b> ${r.time_note||""} ${r.guessed_time_s?"("+r.guessed_time_s+" s guessed)":""}</p></details></div>`;});
- s.extra.forEach((v,ei)=>{h+=`<div class="ind"><h3><span>Animal you added</span><button onclick="delExtra(${ei})">remove</button></h3><div class="grid">`;FIELDS.forEach(f=>h+=fieldRow(cur,ei,f,"",v[f],true));h+=`</div></div>`;});
- h+=`<div class="actions"><button onclick="addExtra()">+ animal we missed</button></div>
- <label class="help" style="display:block;margin-top:10px">Comment<textarea rows="2" oninput="setc(this.value)">${s.comment||""}</textarea></label>
- <div class="actions"><button class="ok" onclick="finish()">${edited(c)?"Save corrections and next":"Confirm and next"}</button><span class="s">${s.status==="pending"?"not reviewed yet":"saved as "+(s.status==="edited"?"corrected":"confirmed")}</span></div></div>`;
+  h+=`<div class="sub">`;const pts=(r.peck_times_s||"").split(";").filter(x=>x.trim());if(pts.length)h+=`<span class="chips">${pts.map(p=>`<span class="chip" onclick="seek(${parseFloat(p)})">${parseFloat(p).toFixed(2)} s</span>`).join("")}</span>`;
+  h+=`<details><summary>our notes${r.peck_range?" (peck range "+r.peck_range+")":""}</summary><p>${r.notes||""}</p><p><b>Side time:</b> ${r.time_note||""} ${r.guessed_time_s?"("+r.guessed_time_s+" s guessed)":""}</p></details></div></div>`;});
+ s.extra.forEach((v,ei)=>{h+=`<div class="ind"><div class="grid"><div class="who">Animal you added<small><button onclick="delExtra(${ei})">remove</button></small></div>`;FIELDS.forEach(f=>h+=fieldRow(cur,ei,f,"",v[f],true));h+=`</div></div>`;});
+ h+=`<div class="actions"><button onclick="addExtra()">+ animal we missed</button>
+ <textarea class="cmt" rows="1" placeholder="Comment" oninput="setc(this.value)">${s.comment||""}</textarea>
+ <button class="ok" onclick="finish()">${edited(c)?"Save corrections and next":"Confirm and next"}</button><span class="s">${s.status==="pending"?"not reviewed yet":"saved as "+(s.status==="edited"?"corrected":"confirmed")}</span></div></div>`;
  document.getElementById("pane").innerHTML=h;const v=document.getElementById("v");v.ontimeupdate=()=>{document.getElementById("t").textContent=v.currentTime.toFixed(2)+" s";};renderNav();}
 function touch(){const c=CLIPS[cur];if(!state[c.clip])state[c.clip]=st(c);return state[c.clip];}
 function setv(ci,ri,f,val,extra){const s=touch();(extra?s.extra:s.rows)[ri][f]=val;localStorage.setItem(KEY,JSON.stringify(state));
