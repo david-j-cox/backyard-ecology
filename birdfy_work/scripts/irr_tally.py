@@ -142,6 +142,10 @@ def main():
     text = summarize(rows)
     (W / "ioa" / "irr_summary.md").write_text(text + "\n")
     print(text)
+    # Refresh the local IOA page (ioa/irr_dashboard.html) from the new ledger.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("irr_page", W / "scripts" / "irr_page.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); mod.main()
 
 
 if __name__ == "__main__":
