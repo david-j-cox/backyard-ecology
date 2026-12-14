@@ -23,6 +23,15 @@
   const countyDaily = rows(data.countyDaily);
   const migration = rows(data.migration);
   const phases = rows(data.phases);
+  // The PhaseChanges tab calls every seed-only condition "Seed". Jacksonville's seed
+  // periods were a specific split (Golden Safflower on one side, Special Finch Food on
+  // the other), so on the dashboard they get their own name and shade. Essex Fells and
+  // Southampton stay "Seed".
+  const SITE_PHASE_LABELS = { jacksonville_fl_32259: { seed: "Safflower / Finch Food (Split Sides)" } };
+  for (const p of phases) {
+    const relabel = (SITE_PHASE_LABELS[p.site] || {})[(p.description || "").trim().toLowerCase()];
+    if (relabel) p.description = relabel;
+  }
   const weatherDaily = rows(data.weatherDaily);
   const sensorDaily = rows(data.sensorDaily);
   const speciesDaily = rows(data.stationSpeciesDaily);
@@ -137,6 +146,7 @@
   // Each food condition keeps one shade everywhere; extinction is the unshaded baseline
   const PHASE_SHADES = {
     "Seed": "--s3",
+    "Safflower / Finch Food (Split Sides)": "--s8",
     "Low Dove Mix": "--s4",
     "Low Dove Mix (One Side)": "--s7",
     "Low Dove Mix (Both Sides)": "--s5",
@@ -155,17 +165,19 @@
   };
 
   // At the light band opacity some tints are hard to tell apart (Peanuts and BOSS green
-  // vs Seed aqua), so these conditions also get diagonal hatching as a second cue.
-  const PHASE_HATCH = new Set(["peanuts and boss mix (both sides)"]);
-  const phaseHatched = (description) => PHASE_HATCH.has((description || "").trim().toLowerCase());
+  // vs Seed aqua; Safflower / Finch Food red vs Low Dove Mix pink), so these conditions
+  // also get diagonal hatching as a second cue, at 45 or 135 degrees.
+  const PHASE_HATCH = new Map([["peanuts and boss mix (both sides)", 45], ["safflower / finch food (split sides)", 135]]);
+  const hatchAngle = (description) => PHASE_HATCH.get((description || "").trim().toLowerCase());
+  const phaseHatched = (description) => hatchAngle(description) != null;
   function ensureHatchDefs() {
-    if (document.getElementById("phase-hatch")) return;
+    if (document.getElementById("phase-hatch-45")) return;
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("aria-hidden", "true");
     svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
-    svg.innerHTML = `<defs><pattern id="phase-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink-2);stroke-width:1.5"/></pattern></defs>`;
+    svg.innerHTML = `<defs>${[45, 135].map((a) => `<pattern id="phase-hatch-${a}" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(${a})">
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink-2);stroke-width:1.5"/></pattern>`).join("")}</defs>`;
     document.body.append(svg);
   }
   // Hatch overlay for the hatched conditions among already-shaded spans (or null)
@@ -173,7 +185,7 @@
     const h = spans.filter((s) => phaseHatched(s.description));
     if (!h.length) return null;
     ensureHatchDefs();
-    return Plot.rect(h, { ...channels, fill: "url(#phase-hatch)", fillOpacity: 0.45 });
+    return Plot.rect(h, { ...channels, fill: (s) => `url(#phase-hatch-${hatchAngle(s.description)})`, fillOpacity: 0.45 });
   }
 
   function phaseMarks() {
@@ -200,7 +212,7 @@
     const shade = phaseShade(condition);
     if (shade) { swatch.style.background = `color-mix(in srgb, ${shade} 30%, transparent)`; swatch.style.borderColor = shade; }
     if (shade && phaseHatched(condition)) {
-      swatch.style.backgroundImage = "repeating-linear-gradient(45deg, var(--ink-2) 0 1.5px, transparent 1.5px 5px)";
+      swatch.style.backgroundImage = `repeating-linear-gradient(${hatchAngle(condition)}deg, var(--ink-2) 0 1.5px, transparent 1.5px 5px)`;
     }
     return swatch;
   }
