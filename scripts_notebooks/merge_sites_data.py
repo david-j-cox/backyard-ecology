@@ -446,76 +446,111 @@ def main():
 def write_to_duckdb(output_dir: Path, logger: logging.Logger) -> None:
     """
     Load the just-written CSVs into DuckDB, replacing each table's contents.
-    Wrapped in try/except so CSV path still works if DuckDB fails.
+
+    Each table loads on its own, so one failure cannot block the others (a raw_data
+    column mismatch once left daily_summaries frozen for weeks). Rows insert by
+    column name, and columns that appear in a CSV but not yet in the table (e.g.
+    LeftTime_s/RightTime_s, added to the sheet in Nov 2026) are added first.
+    Failures are logged as errors with a GitHub Actions annotation; the CSV path
+    still works if DuckDB fails.
     """
     try:
-        from db import get_connection, init_schema
-
-        with get_connection() as con:
-            init_schema(con)
-
-            mappings = [
-                ("phase_change_data.csv", "phase_changes"),
-                ("raw_data_all_locations.csv", "raw_data"),
-                ("daily_summaries_all_locations.csv", "daily_summaries"),
-            ]
-
-            for filename, table_name in mappings:
-                csv_path = output_dir / filename
-                if not csv_path.exists():
-                    logger.warning(f"[DuckDB] {filename} not found, skipping")
-                    continue
-
-                df = pd.read_csv(csv_path, dtype=str)
-                df = df.where(df.notna(), None)
-                if df.empty:
-                    continue
-
-                # Drop rows missing any PK column. The Google Sheets carry
-                # placeholder days with no bird visits (Bird/Time blank) that
-                # violate the PK NOT NULL constraint and would roll back the
-                # whole transaction otherwise.
-                pk_cols = [
-                    row[0] for row in con.execute(
-                        "SELECT column_name FROM information_schema.key_column_usage "
-                        "WHERE table_name = ?",
-                        [table_name],
-                    ).fetchall()
-                ]
-                pk_cols = [c for c in pk_cols if c in df.columns]
-                if pk_cols:
-                    before = len(df)
-                    df = df.dropna(subset=pk_cols)
-                    dropped = before - len(df)
-                    if dropped:
-                        logger.info(f"[DuckDB] {table_name}: dropped {dropped} rows missing PK columns")
-                    # Keyed tables (daily summaries, phase changes) hold one row
-                    # per key; if the sheet repeats a key, keep the last.
-                    # raw_data has no key, so every visit is loaded.
-                    df = df.drop_duplicates(subset=pk_cols, keep="last")
-                if df.empty:
-                    continue
-
-                # The CSVs hold the sheets' full history, so replace the table
-                # rather than upsert: an upsert keeps rows deleted or re-dated
-                # in the sheet (a corrected 9/13/16 phase stayed in 2016).
-                # Skip the replace if the new data is much smaller than what is
-                # stored, which points to a truncated download, not an edit.
-                existing = con.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
-                if len(df) >= 0.9 * existing:
-                    con.execute(f"DELETE FROM {table_name}")
-                    con.execute(f"INSERT INTO {table_name} SELECT * FROM df")
-                else:
-                    logger.warning(
-                        f"[DuckDB] {table_name}: new data has {len(df):,} rows vs {existing:,} stored; "
-                        "upserting instead of replacing"
-                    )
-                    con.execute(f'INSERT OR REPLACE INTO {table_name} SELECT * FROM df')
-                count = con.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
-                logger.info(f"[DuckDB] {table_name}: {count:,} total rows")
-
+        import duckdb
+        from db import DB_PATH, init_schema
     except Exception as e:
-        logger.warning(f"[DuckDB WARNING] Failed to write merge data to DuckDB: {e}")
+        logger.error(f"[DuckDB ERROR] could not import db: {e}")
+        print(f"::error title=DuckDB merge write::could not import db: {e}")
+        return
+
+    mappings = [
+        ("phase_change_data.csv", "phase_changes"),
+        ("raw_data_all_locations.csv", "raw_data"),
+        ("daily_summaries_all_locations.csv", "daily_summaries"),
+    ]
+    failed = []
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect(str(DB_PATH))
+    try:
+        init_schema(con)
+        # One transaction per table: a failed statement aborts the whole
+        # DuckDB transaction, so a shared one would sink every table.
+        for filename, table_name in mappings:
+            con.begin()
+            try:
+                _load_table(con, output_dir / filename, table_name, logger)
+                con.commit()
+            except Exception as e:
+                con.rollback()
+                failed.append(table_name)
+                logger.error(f"[DuckDB ERROR] {table_name}: {e}")
+                print(f"::error title=DuckDB merge write::{table_name}: {e}")
+    finally:
+        con.close()
+    if failed:
+        logger.error(f"[DuckDB ERROR] tables not refreshed: {', '.join(failed)}; the dashboard will show stale data for them")
+
+
+def _load_table(con, csv_path: Path, table_name: str, logger: logging.Logger) -> None:
+    if not csv_path.exists():
+        logger.warning(f"[DuckDB] {csv_path.name} not found, skipping")
+        return
+
+    df = pd.read_csv(csv_path, dtype=str)
+    df = df.where(df.notna(), None)
+    if df.empty:
+        return
+
+    # New CSV columns become new VARCHAR table columns, so a sheet that gains a
+    # column no longer breaks the insert.
+    table_cols = [r[0] for r in con.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name = ?", [table_name]).fetchall()]
+    for col in df.columns:
+        if col not in table_cols:
+            con.execute(f'ALTER TABLE {table_name} ADD COLUMN "{col}" VARCHAR')
+            logger.info(f"[DuckDB] {table_name}: added new column {col}")
+
+    # Drop rows missing any PK column. The Google Sheets carry
+    # placeholder days with no bird visits (Bird/Time blank) that
+    # violate the PK NOT NULL constraint and would roll back the
+    # whole transaction otherwise.
+    pk_cols = [
+        row[0] for row in con.execute(
+            "SELECT column_name FROM information_schema.key_column_usage "
+            "WHERE table_name = ?",
+            [table_name],
+        ).fetchall()
+    ]
+    pk_cols = [c for c in pk_cols if c in df.columns]
+    if pk_cols:
+        before = len(df)
+        df = df.dropna(subset=pk_cols)
+        dropped = before - len(df)
+        if dropped:
+            logger.info(f"[DuckDB] {table_name}: dropped {dropped} rows missing PK columns")
+        # Keyed tables (daily summaries, phase changes) hold one row
+        # per key; if the sheet repeats a key, keep the last.
+        # raw_data has no key, so every visit is loaded.
+        df = df.drop_duplicates(subset=pk_cols, keep="last")
+    if df.empty:
+        return
+
+    # The CSVs hold the sheets' full history, so replace the table
+    # rather than upsert: an upsert keeps rows deleted or re-dated
+    # in the sheet (a corrected 9/13/16 phase stayed in 2016).
+    # Skip the replace if the new data is much smaller than what is
+    # stored, which points to a truncated download, not an edit.
+    existing = con.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
+    if len(df) >= 0.9 * existing:
+        con.execute(f"DELETE FROM {table_name}")
+        con.execute(f"INSERT INTO {table_name} BY NAME SELECT * FROM df")
+    else:
+        logger.warning(
+            f"[DuckDB] {table_name}: new data has {len(df):,} rows vs {existing:,} stored; "
+            "upserting instead of replacing"
+        )
+        con.execute(f"INSERT OR REPLACE INTO {table_name} BY NAME SELECT * FROM df")
+    count = con.execute(f"SELECT COUNT(*) FROM {table_name}").fetchone()[0]
+    logger.info(f"[DuckDB] {table_name}: {count:,} total rows")
 
 
 if __name__ == '__main__':

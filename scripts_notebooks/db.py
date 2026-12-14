@@ -115,6 +115,8 @@ def init_schema(con):
             "RightPecks"    VARCHAR,
             "LeftSeed"      VARCHAR,
             "RightSeed"     VARCHAR,
+            "LeftTime_s"    VARCHAR,
+            "RightTime_s"   VARCHAR,
             source_sheet    VARCHAR,
             "Notes"         VARCHAR,
             "CoolDown"      VARCHAR
