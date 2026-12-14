@@ -8,7 +8,8 @@
   const STALE_LATE = 3; // days behind before a source is flagged
   const STALE_BAD = 8;
 
-  const state = { site: "jacksonville_fl_32259", days: 90, phases: false, corrActivity: "detections", corrField: "tempMean", trackSpecies: null, hourMode: "count" };
+  const state = { site: "jacksonville_fl_32259", days: 90, phases: false, corrActivity: "detections", corrField: "tempMean", trackSpecies: null, hourMode: "count",
+    boutSameDay: true, boutSplit: true };
   try {
     const saved = JSON.parse(localStorage.getItem("by-filters") || "{}");
     Object.assign(state, saved);
