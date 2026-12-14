@@ -298,6 +298,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .sp-credit:hover { text-decoration: underline; }
 .sp-head { position: relative; padding-right: 44px; margin-bottom: 8px; }
 .sp-sci { font-style: italic; margin: 2px 0 0; color: var(--muted); }
+.sp-sci-meaning { font-style: normal; font-size: 0.9em; }
 .sp-close { position: absolute; top: 0; right: 0; font-size: 11px; padding: 2px 8px; cursor: pointer; }
 .sp-side h4, .sp-inline h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
 .sp-facts-list { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }

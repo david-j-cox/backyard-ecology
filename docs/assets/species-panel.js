@@ -18,6 +18,15 @@
   } catch (e) {
     return; // no guide data yet; the dashboard works without it
   }
+  // Literal meanings of the genus and species words (data/sci_name_glossary.json);
+  // optional, so the guide still works without it.
+  let gloss = null;
+  fetch("data/sci_name_glossary.json").then((r) => r.json()).then((g) => { gloss = g; update(true); }).catch(() => {});
+  function sciMeaning(sci) {
+    const [g, e] = (sci || "").trim().split(/\s+/);
+    const gm = gloss && gloss.genus[g], em = gloss && gloss.epithet[e];
+    return gm && em ? { g, e, gm, em } : null;
+  }
   let visits = null; // analyses.json visits, for the busiest hour
   fetch("data/analyses.json").then((r) => r.json()).then((a) => { visits = a; update(true); }).catch(() => {});
 
@@ -161,7 +170,16 @@
   function headNode(title, sub) {
     const head = el("div", "sp-head");
     head.append(el("h3", null, title));
-    if (sub) head.append(el("p", "sp-sci", sub));
+    if (sub) {
+      const p = el("p", "sp-sci", sub);
+      const m = sciMeaning(sub);
+      if (m) {
+        const span = el("span", "sp-sci-meaning", ` (${m.gm}, ${m.em})`);
+        span.title = `Genus ${m.g}: ${m.gm}. Species ${m.e}: ${m.em}.`;
+        p.append(span);
+      }
+      head.append(p);
+    }
     const close = el("button", "sp-close", "Hide");
     close.type = "button"; close.title = "Hide the species guide";
     close.addEventListener("click", () => setOff(true));
