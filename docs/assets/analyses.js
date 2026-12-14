@@ -140,6 +140,7 @@
       marks: [
         Plot.rect(rects, { x1: "x1", x2: "x2", fy: "row", fill: (s) => BY.phaseShade(s.description), fillOpacity: 0.16,
           title: (s) => `${s.description}\n${BY.fmtDate(s.d)}` }),
+        BY.phaseHatchMark(rects, { x1: "x1", x2: "x2", fy: "row" }),
         Plot.text(rows, { fy: (d) => d, text: (d) => d, frameAnchor: "top-left", dx: 4, dy: -12,
           fill: BY.css("--ink-2"), fontWeight: 600, fontSize: 12 }),
         Plot.lineY(lines, { x: "d", y: "visits", fy: "row", stroke: BY.css("--ink-2"), strokeWidth: 1 }),

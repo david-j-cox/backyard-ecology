@@ -154,6 +154,28 @@
     return css(SHADE_KEYS.get(key) || "--other");
   };
 
+  // At the light band opacity some tints are hard to tell apart (Peanuts and BOSS green
+  // vs Seed aqua), so these conditions also get diagonal hatching as a second cue.
+  const PHASE_HATCH = new Set(["peanuts and boss mix (both sides)"]);
+  const phaseHatched = (description) => PHASE_HATCH.has((description || "").trim().toLowerCase());
+  function ensureHatchDefs() {
+    if (document.getElementById("phase-hatch")) return;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    svg.innerHTML = `<defs><pattern id="phase-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--ink-2);stroke-width:1.5"/></pattern></defs>`;
+    document.body.append(svg);
+  }
+  // Hatch overlay for the hatched conditions among already-shaded spans (or null)
+  function phaseHatchMark(spans, channels) {
+    const h = spans.filter((s) => phaseHatched(s.description));
+    if (!h.length) return null;
+    ensureHatchDefs();
+    return Plot.rect(h, { ...channels, fill: "url(#phase-hatch)", fillOpacity: 0.45 });
+  }
+
   function phaseMarks() {
     if (!state.phases) return [];
     const shaded = phaseSpans().filter((s) => phaseShade(s.description));
@@ -162,7 +184,8 @@
         x1: "x1", x2: "x2", fill: (s) => phaseShade(s.description), fillOpacity: 0.16,
         title: (s) => `${s.description}\n${fmtDate(s.d)}${s.ratio ? `\n${s.ratio}` : ""}`,
       }),
-    ];
+      phaseHatchMark(shaded, { x1: "x1", x2: "x2" }),
+    ].filter(Boolean);
   }
 
   function phaseLegendItems(spans) {
@@ -176,6 +199,9 @@
     swatch.className = "phase-swatch";
     const shade = phaseShade(condition);
     if (shade) { swatch.style.background = `color-mix(in srgb, ${shade} 30%, transparent)`; swatch.style.borderColor = shade; }
+    if (shade && phaseHatched(condition)) {
+      swatch.style.backgroundImage = "repeating-linear-gradient(45deg, var(--ink-2) 0 1.5px, transparent 1.5px 5px)";
+    }
     return swatch;
   }
 
@@ -219,7 +245,8 @@
       marks: [
         Plot.rect(shaded, { x1: "x1", x2: "x2", fill: (s) => phaseShade(s.description), fillOpacity: 0.7, inset: 0.5,
           title: (s) => `${s.description}\n${fmtDate(s.d)}${s.ratio ? `\n${s.ratio}` : ""}` }),
-      ],
+        phaseHatchMark(shaded, { x1: "x1", x2: "x2", inset: 0.5 }),
+      ].filter(Boolean),
     });
   }
 
@@ -983,7 +1010,7 @@
   window.BY = {
     state, data, phases, today, DAY, parse, css, fmt, fmtDate, fmtBirds, domain, inRange, width, asideOn,
     baseOptions, empty, legend, table, tile, pearson, update, stationsFor,
-    phaseSpans, phaseShade, phaseSwatch, phaseLegendItems, phaseMarks, phaseStrip, withPhases, PHASE_SHADES,
+    phaseSpans, phaseShade, phaseHatchMark, phaseSwatch, phaseLegendItems, phaseMarks, phaseStrip, withPhases, PHASE_SHADES,
   };
 
   document.getElementById("generated").textContent = new Date(data.generated).toLocaleString();
