@@ -147,11 +147,11 @@
   const PHASE_SHADES = {
     "Seed": "--s3",
     "Safflower / Finch Food (Split Sides)": "--s8",
-    "Low Dove Mix": "--s4",
+    "Low Dove Mix": "--s2",
     "Low Dove Mix (One Side)": "--s7",
     "Low Dove Mix (Both Sides)": "--s5",
     "Low Dove Mix (Split Sides)": "--s1",
-    "Mealworm/Safflower (Both Sides)": "--s2",
+    "Mealworm/Safflower (Both Sides)": "--s4",
     "Peanuts and BOSS mix (both sides)": "--s6",
     "Feeder Removed": "--muted",
   };
