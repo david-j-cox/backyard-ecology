@@ -142,11 +142,16 @@
     "Low Dove Mix (Both Sides)": "--s5",
     "Low Dove Mix (Split Sides)": "--s1",
     "Mealworm/Safflower (Both Sides)": "--s2",
+    "Peanuts and BOSS mix (both sides)": "--s6",
     "Feeder Removed": "--muted",
   };
+  // Match labels case-insensitively; a label not listed above (a new condition typed
+  // into the PhaseChanges tab) still gets a neutral band rather than vanishing.
+  const SHADE_KEYS = new Map(Object.entries(PHASE_SHADES).map(([k, v]) => [k.toLowerCase(), v]));
   const phaseShade = (description) => {
-    const token = PHASE_SHADES[(description || "").trim()];
-    return token ? css(token) : null;
+    const key = (description || "").trim().toLowerCase();
+    if (!key || key === "extinction") return null;
+    return css(SHADE_KEYS.get(key) || "--other");
   };
 
   function phaseMarks() {
