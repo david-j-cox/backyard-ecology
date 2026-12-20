@@ -3,6 +3,6 @@
   "description": "Interactive choropleth map of bird migration across US flyway corridors with date slider",
   "filename": "all_flyways_total_birds",
   "type": "plotly",
-  "created": "2026-12-19T16:10:26.200939",
+  "created": "2026-12-20T16:28:34.419983",
   "html_path": "interactive/all_flyways_total_birds.html"
 }
