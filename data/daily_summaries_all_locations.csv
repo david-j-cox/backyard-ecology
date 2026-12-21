@@ -1751,8 +1751,7 @@ Date,source_sheet,Bird,Feeder Visits
 2026-12-13,"Jacksonville, FL 32259 Daily Su",Carolina Chickadee,2.0
 2026-12-13,"Jacksonville, FL 32259 Daily Su",Palm Warbler,1.0
 2026-12-13,"Jacksonville, FL 32259 Daily Su",Red-bellied Woodpecker,2.0
-2026-12-14,"Jacksonville, FL 32259 Daily Su",Northern Cardinal,4.0
-2026-12-14,"Jacksonville, FL 32259 Daily Su",Common Grackle,1.0
+2026-12-14,"Jacksonville, FL 32259 Daily Su",Northern Cardinal,5.0
 2026-12-14,"Jacksonville, FL 32259 Daily Su",Tufted Titmouse,1.0
 2026-12-14,"Jacksonville, FL 32259 Daily Su",Carolina Chickadee,2.0
 2026-12-14,"Jacksonville, FL 32259 Daily Su",Sparrow sp. (probably White-throated Sparrow),1.0
@@ -1793,8 +1792,8 @@ Date,source_sheet,Bird,Feeder Visits
 2026-12-18,"Jacksonville, FL 32259 Daily Su",Tufted Titmouse,16.0
 2026-12-18,"Jacksonville, FL 32259 Daily Su",Yellow-rumped Warbler,8.0
 2026-12-18,"Jacksonville, FL 32259 Daily Su",Red-bellied Woodpecker,13.0
-2026-12-18,"Jacksonville, FL 32259 Daily Su",Common Ground Dove,5.0
-2026-12-18,"Jacksonville, FL 32259 Daily Su",Mourning Dove,14.0
+2026-12-18,"Jacksonville, FL 32259 Daily Su",Common Ground Dove,8.0
+2026-12-18,"Jacksonville, FL 32259 Daily Su",Mourning Dove,12.0
 2026-12-19,"Jacksonville, FL 32259 Daily Su",Northern Cardinal,3.0
 2026-12-19,"Jacksonville, FL 32259 Daily Su",Red-bellied Woodpecker,14.0
 2026-12-19,"Jacksonville, FL 32259 Daily Su",Yellow-rumped Warbler,9.0
@@ -1983,6 +1982,52 @@ Date,source_sheet,Bird,Feeder Visits
 2026-12-11,"Essex Fells, NJ 07021 Daily Sum",Red-bellied Woodpecker,21.0
 2026-12-11,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,31.0
 2026-12-11,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,24.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Black-capped Chickadee,3.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Blue Jay,9.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Dark-eyed Junco,1.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Downy Woodpecker,2.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Hairy Woodpecker,1.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",House Finch,3.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Mourning Dove,2.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Northern Cardinal,2.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Red-bellied Woodpecker,2.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,2.0
+2026-12-12,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,1.0
+2026-12-13,"Essex Fells, NJ 07021 Daily Sum",Black-capped Chickadee,2.0
+2026-12-13,"Essex Fells, NJ 07021 Daily Sum",Northern Cardinal,1.0
+2026-12-13,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,2.0
+2026-12-13,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,1.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",Black-capped Chickadee,2.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",Dark-eyed Junco,1.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",Downy Woodpecker,1.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",Hairy Woodpecker,1.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",House Finch,1.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,1.0
+2026-12-14,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,4.0
+2026-12-15,"Essex Fells, NJ 07021 Daily Sum",Blue Jay,3.0
+2026-12-15,"Essex Fells, NJ 07021 Daily Sum",Northern Cardinal,1.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",Black-capped Chickadee,2.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",Blue Jay,2.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",Dark-eyed Junco,3.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",Downy Woodpecker,1.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",Red-bellied Woodpecker,1.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,3.0
+2026-12-16,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,1.0
+2026-12-17,"Essex Fells, NJ 07021 Daily Sum",Black-capped Chickadee,2.0
+2026-12-17,"Essex Fells, NJ 07021 Daily Sum",Downy Woodpecker,2.0
+2026-12-17,"Essex Fells, NJ 07021 Daily Sum",Northern Cardinal,2.0
+2026-12-17,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,1.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",Black-capped Chickadee,1.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",Blue Jay,5.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",Downy Woodpecker,1.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",Hairy Woodpecker,1.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",House Finch,3.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",House Sparrow,3.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",Northern Cardinal,4.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",Tufted Titmouse,3.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,2.0
+2026-12-18,"Essex Fells, NJ 07021 Daily Sum",bird sp.,1.0
+2026-12-20,"Essex Fells, NJ 07021 Daily Sum",White-breasted Nuthatch,1.0
 2025-10-05,Southampton daily summaries,Blue tit,0.0
 2025-10-06,Southampton daily summaries,Blue tit,0.0
 2025-10-07,Southampton daily summaries,Blue tit,0.0
