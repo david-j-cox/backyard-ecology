@@ -2292,3 +2292,8 @@ scrape_timestamp,url,region_code,region_name,total_birds,peak_birds_in_flight,fl
 2026-12-21T20:22:53.015158+00:00,https://dashboard.birdcast.info/region/US-NJ-013,US-NJ-013,"Essex County, New Jersey",,,,,,,,,,"foundMonday night, Dec 21"
 2026-12-21T20:22:53.564543+00:00,https://dashboard.birdcast.info/region/US-CA-013,US-CA-013,"Contra Costa County, California",,,,,,,,,,"foundMonday night, Dec 21"
 2026-12-21T20:22:54.127453+00:00,https://dashboard.birdcast.info/region/US-AL-081,US-AL-081,"Lee County, Alabama",,,,,,,,,,"foundMonday night, Dec 21"
+2026-12-22T18:06:25.378459+00:00,https://dashboard.birdcast.info/region/US-FL-031,US-FL-031,"Duval County, Florida",,,,,,,,,,"foundTuesday night, Dec 22"
+2026-12-22T18:06:26.006681+00:00,https://dashboard.birdcast.info/region/US-CO-013,US-CO-013,"Boulder County, Colorado",,,,,,,,,,"foundTuesday night, Dec 22"
+2026-12-22T18:06:26.636560+00:00,https://dashboard.birdcast.info/region/US-NJ-013,US-NJ-013,"Essex County, New Jersey",,,,,,,,,,"foundTuesday night, Dec 22"
+2026-12-22T18:06:27.264326+00:00,https://dashboard.birdcast.info/region/US-CA-013,US-CA-013,"Contra Costa County, California",,,,,,,,,,"foundTuesday night, Dec 22"
+2026-12-22T18:06:27.894833+00:00,https://dashboard.birdcast.info/region/US-AL-081,US-AL-081,"Lee County, Alabama",,,,,,,,,,"foundTuesday night, Dec 22"
