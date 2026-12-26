@@ -1504,3 +1504,278 @@ clip,date,individual,field,ours,david,reviewed_on,source
 2026-12-10_174405.mp4,2026-12-10,1,right_pecks,5,6,2026-12-11,ioa_dec09-10/david_review_2026-12-11.csv
 2026-12-10_174405.mp4,2026-12-10,1,left_time_s,0,0,2026-12-11,ioa_dec09-10/david_review_2026-12-11.csv
 2026-12-10_174405.mp4,2026-12-10,1,right_time_s,17.0,17.0,2026-12-11,ioa_dec09-10/david_review_2026-12-11.csv
+2026-12-20_112552.mp4,2026-12-20,1,species,Yellow-rumped Warbler,Yellow-rumped Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_112552.mp4,2026-12-20,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_112552.mp4,2026-12-20,1,right_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_112552.mp4,2026-12-20,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_112552.mp4,2026-12-20,1,right_time_s,5.0,5.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,1,left_pecks,0,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,1,right_pecks,2,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,1,left_time_s,1.0,1.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,1,right_time_s,1.25,1.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,2,species,Northern Cardinal,Northern Cardinal,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,2,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,2,right_pecks,4,4,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,2,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_114807.mp4,2026-12-20,2,right_time_s,26.0,26.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_115956.mp4,2026-12-20,1,species,Yellow-rumped Warbler,Yellow-rumped Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_115956.mp4,2026-12-20,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_115956.mp4,2026-12-20,1,right_pecks,6,6,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_115956.mp4,2026-12-20,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_115956.mp4,2026-12-20,1,right_time_s,29.75,29.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_120902.mp4,2026-12-20,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_120902.mp4,2026-12-20,1,left_pecks,5,5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_120902.mp4,2026-12-20,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_120902.mp4,2026-12-20,1,left_time_s,6.0,6.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_120902.mp4,2026-12-20,1,right_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_122148.mp4,2026-12-20,1,species,Yellow-rumped Warbler,Yellow-rumped Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_122148.mp4,2026-12-20,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_122148.mp4,2026-12-20,1,right_pecks,1,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_122148.mp4,2026-12-20,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_122148.mp4,2026-12-20,1,right_time_s,12.0,12.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_131925.mp4,2026-12-20,1,species,Tufted Titmouse,Tufted Titmouse,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_131925.mp4,2026-12-20,1,left_pecks,1,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_131925.mp4,2026-12-20,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_131925.mp4,2026-12-20,1,left_time_s,2.0,2.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_131925.mp4,2026-12-20,1,right_time_s,0.5,0.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_153627.mp4,2026-12-20,1,species,Mourning Dove,Mourning Dove,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_153627.mp4,2026-12-20,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_153627.mp4,2026-12-20,1,right_pecks,36,36,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_153627.mp4,2026-12-20,1,left_time_s,3.75,3.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_153627.mp4,2026-12-20,1,right_time_s,26.25,26.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_171905.mp4,2026-12-20,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_171905.mp4,2026-12-20,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_171905.mp4,2026-12-20,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_171905.mp4,2026-12-20,1,left_time_s,13.0,13.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_171905.mp4,2026-12-20,1,right_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172127.mp4,2026-12-20,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172127.mp4,2026-12-20,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172127.mp4,2026-12-20,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172127.mp4,2026-12-20,1,left_time_s,30.0,30.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172127.mp4,2026-12-20,1,right_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172330.mp4,2026-12-20,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172330.mp4,2026-12-20,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172330.mp4,2026-12-20,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172330.mp4,2026-12-20,1,left_time_s,7.5,7.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-20_172330.mp4,2026-12-20,1,right_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072355.mp4,2026-12-21,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072355.mp4,2026-12-21,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072355.mp4,2026-12-21,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072355.mp4,2026-12-21,1,left_time_s,1.25,1.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072355.mp4,2026-12-21,1,right_time_s,3.75,3.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072806.mp4,2026-12-21,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072806.mp4,2026-12-21,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072806.mp4,2026-12-21,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072806.mp4,2026-12-21,1,left_time_s,3.0,3.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_072806.mp4,2026-12-21,1,right_time_s,24.0,24.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_102915.mp4,2026-12-21,1,species,Yellow-rumped Warbler,Yellow-rumped Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_102915.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_102915.mp4,2026-12-21,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_102915.mp4,2026-12-21,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_102915.mp4,2026-12-21,1,right_time_s,7.75,7.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_132906.mp4,2026-12-21,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_132906.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_132906.mp4,2026-12-21,1,right_pecks,4,8,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_132906.mp4,2026-12-21,1,left_time_s,0.75,0.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_132906.mp4,2026-12-21,1,right_time_s,10.25,10.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,1,right_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,1,left_time_s,0.5,0.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,1,right_time_s,8.0,8.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,added1,species,,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,added1,left_pecks,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,added1,right_pecks,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,added1,left_time_s,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_141628.mp4,2026-12-21,added1,right_time_s,,0.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,1,right_pecks,2,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,1,left_time_s,0.5,0.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,1,right_time_s,3.25,3.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,2,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,2,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,2,right_pecks,4,4,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,2,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,2,right_time_s,18.0,18.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,3,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,3,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,3,right_pecks,5,5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,3,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143348.mp4,2026-12-21,3,right_time_s,8.25,8.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143620.mp4,2026-12-21,1,species,Red-bellied Woodpecker,Red-bellied Woodpecker,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143620.mp4,2026-12-21,1,left_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143620.mp4,2026-12-21,1,right_pecks,1,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143620.mp4,2026-12-21,1,left_time_s,2.0,2.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_143620.mp4,2026-12-21,1,right_time_s,5.25,5.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,1,species,Yellow-rumped Warbler,Yellow-rumped Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,1,right_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,1,right_time_s,2.25,2.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,2,species,Mourning Dove,Mourning Dove,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,2,left_pecks,6,6,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,2,right_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,2,left_time_s,22.5,22.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_155922.mp4,2026-12-21,2,right_time_s,4.75,4.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_160728.mp4,2026-12-21,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_160728.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_160728.mp4,2026-12-21,1,right_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_160728.mp4,2026-12-21,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_160728.mp4,2026-12-21,1,right_time_s,1.5,1.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_165346.mp4,2026-12-21,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_165346.mp4,2026-12-21,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_165346.mp4,2026-12-21,1,right_pecks,2,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_165346.mp4,2026-12-21,1,left_time_s,0.0,0.0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-21_165346.mp4,2026-12-21,1,right_time_s,11.5,11.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094400.mp4,2026-12-22,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094400.mp4,2026-12-22,1,left_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094400.mp4,2026-12-22,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094400.mp4,2026-12-22,1,left_time_s,2.25,2.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094400.mp4,2026-12-22,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094758.mp4,2026-12-22,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094758.mp4,2026-12-22,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094758.mp4,2026-12-22,1,right_pecks,9,9,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094758.mp4,2026-12-22,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_094758.mp4,2026-12-22,1,right_time_s,25.00,25.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101038.mp4,2026-12-22,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101038.mp4,2026-12-22,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101038.mp4,2026-12-22,1,right_pecks,6,6,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101038.mp4,2026-12-22,1,left_time_s,0.75,0.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101038.mp4,2026-12-22,1,right_time_s,25.75,25.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,1,right_pecks,7,7,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,1,right_time_s,3.75,3.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,2,species,Tufted Titmouse,Tufted Titmouse,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,2,left_pecks,2,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,2,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,2,left_time_s,3.50,3.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,2,right_time_s,2.00,2.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,3,species,Pine Warbler,Pine Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,3,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,3,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,3,left_time_s,13.25,13.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,3,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added1,species,,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added1,left_pecks,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added1,right_pecks,,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added1,left_time_s,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added1,right_time_s,,1.5,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added2,species,,Tufted Titmouse,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added2,left_pecks,,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added2,right_pecks,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added2,left_time_s,,2.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_101404.mp4,2026-12-22,added2,right_time_s,,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,1,right_pecks,4,4,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,1,right_time_s,8.75,8.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,2,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,2,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,2,right_pecks,12,12,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,2,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_114358.mp4,2026-12-22,2,right_time_s,18.50,18.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_125234.mp4,2026-12-22,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_125234.mp4,2026-12-22,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_125234.mp4,2026-12-22,1,right_pecks,8,8,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_125234.mp4,2026-12-22,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_125234.mp4,2026-12-22,1,right_time_s,10.50,10.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_152029.mp4,2026-12-22,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_152029.mp4,2026-12-22,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_152029.mp4,2026-12-22,1,right_pecks,3,3,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_152029.mp4,2026-12-22,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_152029.mp4,2026-12-22,1,right_time_s,2.75,2.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,1,species,Mourning Dove,Mourning Dove,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,1,left_pecks,9,9,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,1,right_pecks,2,2,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,1,left_time_s,8.25,8.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,1,right_time_s,21.75,21.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,2,species,Mourning Dove,Mourning Dove,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,2,left_pecks,8,8,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,2,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,2,left_time_s,30.00,30.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_153619.mp4,2026-12-22,2,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_172946.mp4,2026-12-22,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_172946.mp4,2026-12-22,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_172946.mp4,2026-12-22,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_172946.mp4,2026-12-22,1,left_time_s,30.00,30.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_172946.mp4,2026-12-22,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_174430.mp4,2026-12-22,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_174430.mp4,2026-12-22,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_174430.mp4,2026-12-22,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_174430.mp4,2026-12-22,1,left_time_s,29.75,29.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-22_174430.mp4,2026-12-22,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_075454.mp4,2026-12-23,1,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_075454.mp4,2026-12-23,1,left_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_075454.mp4,2026-12-23,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_075454.mp4,2026-12-23,1,left_time_s,1.50,1.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_075454.mp4,2026-12-23,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,1,species,Tufted Titmouse,Tufted Titmouse,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,1,left_pecks,1,1,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,1,left_time_s,1.25,1.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,1,right_time_s,0.50,0.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,2,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,2,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,2,right_pecks,3,3,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,2,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111121.mp4,2026-12-23,2,right_time_s,2.50,2.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,1,species,Red-bellied Woodpecker,Red-bellied Woodpecker,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,1,left_pecks,3,3,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,1,left_time_s,4.25,4.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,1,right_time_s,0.50,0.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,2,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,2,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,2,right_pecks,3,3,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,2,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111548.mp4,2026-12-23,2,right_time_s,5.50,5.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111934.mp4,2026-12-23,1,species,Tufted Titmouse,Tufted Titmouse,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111934.mp4,2026-12-23,1,left_pecks,4,4,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111934.mp4,2026-12-23,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111934.mp4,2026-12-23,1,left_time_s,2.75,2.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_111934.mp4,2026-12-23,1,right_time_s,0.50,0.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,1,species,Mourning Dove,Mourning Dove,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,1,left_pecks,5,8,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,1,left_time_s,20.00,20.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,2,species,Carolina Chickadee,Carolina Chickadee,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,2,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,2,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,2,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123310.mp4,2026-12-23,2,right_time_s,0.25,0.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,1,species,Mourning Dove,Mourning Dove,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,1,left_pecks,30,30,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,1,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,1,left_time_s,23.25,23.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,1,right_time_s,0.25,0.25,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,2,species,Red-bellied Woodpecker,Red-bellied Woodpecker,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,2,left_pecks,6,6,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,2,right_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,2,left_time_s,4.00,4.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_123644.mp4,2026-12-23,2,right_time_s,0.75,0.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_142948.mp4,2026-12-23,1,species,Yellow-rumped Warbler,Yellow-rumped Warbler,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_142948.mp4,2026-12-23,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_142948.mp4,2026-12-23,1,right_pecks,8,8,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_142948.mp4,2026-12-23,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_142948.mp4,2026-12-23,1,right_time_s,12.75,12.75,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_154530.mp4,2026-12-23,1,species,Eastern Bluebird,Eastern Bluebird,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_154530.mp4,2026-12-23,1,left_pecks,0,0,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_154530.mp4,2026-12-23,1,right_pecks,7,7,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_154530.mp4,2026-12-23,1,left_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_154530.mp4,2026-12-23,1,right_time_s,16.50,16.50,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_173825.mp4,2026-12-23,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_173825.mp4,2026-12-23,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_173825.mp4,2026-12-23,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_173825.mp4,2026-12-23,1,left_time_s,21.00,21.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_173825.mp4,2026-12-23,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_174000.mp4,2026-12-23,1,species,Eastern Gray Squirrel,Eastern Gray Squirrel,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_174000.mp4,2026-12-23,1,left_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_174000.mp4,2026-12-23,1,right_pecks,,,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_174000.mp4,2026-12-23,1,left_time_s,13.00,13.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
+2026-12-23_174000.mp4,2026-12-23,1,right_time_s,0.00,0.00,2026-12-26,ioa_dec20-23/david_review_2026-12-26.csv
