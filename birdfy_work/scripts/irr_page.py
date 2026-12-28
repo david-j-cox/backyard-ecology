@@ -59,10 +59,30 @@ def field_table(rows):
                     so, sd = sum(a for a, _ in pairs), sum(b for _, b in pairs)
                     row["note"] = f"totals: ours {so:g}, David {sd:g}" + (f" ({so / sd:.0%} of David's)" if sd else "")
                 else:
-                    row["note"] = (f"mean abs diff {mean(abs(a - b) for a, b in pairs):.2f} s; "
+                    dp = [(dur_ours(r), num(r["david"])) for r in fr]
+                    dp = [(a, b) for a, b in dp if a is not None and b is not None]
+                    so, sd = sum(a for a, _ in dp), sum(b for _, b in dp)
+                    row["dur"] = min(so, sd) / max(so, sd) if max(so, sd) else 1.0
+                    row["note"] = (f"total duration: ours {so:g} s, David {sd:g} s"
+                                   + (f" ({so / sd:.0%} of David's)" if sd else "")
+                                   + f"; mean abs diff {mean(abs(a - b) for a, b in pairs):.2f} s; "
                                    f"{mean(abs(a - b) <= 1 for a, b in pairs):.0%} within 1 s")
         out.append(row)
     return out
+
+
+def duration(rows):
+    """Total side time (left + right) ours vs David: (agreement = smaller/larger total, ours, David)."""
+    pairs = [(dur_ours(r), num(r["david"])) for r in rows if r["field"].endswith("time_s")]
+    pairs = [(a, b) for a, b in pairs if a is not None and b is not None]
+    so, sd = sum(a for a, _ in pairs), sum(b for _, b in pairs)
+    return ((min(so, sd) / max(so, sd) if max(so, sd) else None), so, sd)
+
+
+def dur_ours(r):
+    """Our side time for duration totals; an animal we missed (David's added row) counts as 0 s."""
+    v = num(r["ours"])
+    return 0.0 if v is None and r["individual"].startswith("added") else v
 
 
 def counts(rows):
@@ -85,6 +105,7 @@ def main():
                         "clip_dates": f"{dates[0]} to {dates[-1]}" if len(dates) > 1 else dates[0],
                         **counts(sub),
                         "species": mean(same(r) for r in sp) if sp else None, "pecks": pk, "time": tm,
+                        "dur": duration(sub)[0],
                         "changes": sum(not same(r) for r in sub)})
     pk, _ = pooled_ioa(rows, "pecks")
     tm, _ = pooled_ioa(rows, "time_s")
@@ -95,7 +116,8 @@ def main():
     data = {
         "built": date.today().isoformat(), "rule_change": RULE_CHANGE,
         "totals": {**counts(rows), "species": mean(same(r) for r in sp), "pecks": pk, "time": tm,
-                   "peck_ratio": so / sd if sd else None, "peck_ours": so, "peck_david": sd},
+                   "peck_ratio": so / sd if sd else None, "peck_ours": so, "peck_david": sd,
+                   "dur": duration(rows)[0], "dur_ours": duration(rows)[1], "dur_david": duration(rows)[2]},
         "reviews": reviews,
         "tables": {"all": {**counts(rows), "rows": field_table(rows)},
                    "before": {**counts([r for r in rows if r["date"] < RULE_CHANGE]),
@@ -150,7 +172,7 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:13px;margin
 <p class="sub" id="intro"></p>
 <div class="tiles" id="tiles"></div>
 <div class="card"><h2>Agreement by review</h2>
-<p class="cap">One point per review session, in the order reviewed. Pecks and side time are mean count-per-clip IOA (left and right pooled); species is exact agreement. The axis starts at 0.80, not zero, to show differences near the top.</p>
+<p class="cap">Duration agreement is total side time, ours vs David's (smaller / larger), counting animals we missed as 0 s for us. One point per review session, in the order reviewed. Pecks and side time are mean count-per-clip IOA (left and right pooled); species is exact agreement. The axis starts at 0.80, not zero, to show differences near the top.</p>
 <div class="legend" id="legend"></div>
 <svg id="chart" width="100%" height="300" role="img" aria-label="Agreement by review"></svg>
 <details><summary>Table view</summary><div id="revtable"></div></details></div>
@@ -168,7 +190,8 @@ document.getElementById("intro").textContent=`${D.reviews.length} review session
 const tiles=[["Clips reviewed",T.clips,`${T.animals} animals, ${D.reviews.length} reviews`],
  ["Species agreement",pct(T.species),"exact match"],
  ["Pecks IOA",two(T.pecks),T.peck_ratio?`our total is ${(T.peck_ratio*100).toFixed(0)}% of David's (${T.peck_ours} vs ${T.peck_david})`:""],
- ["Side time IOA",two(T.time),"left and right time pooled"]];
+ ["Side time IOA",two(T.time),"left and right time pooled"],
+ ["Duration agreement",pct(T.dur),T.dur_david?`total side time: ours ${T.dur_ours.toFixed(1)} s vs David ${T.dur_david.toFixed(1)} s (${(T.dur_ours/T.dur_david*100).toFixed(0)}% of David's)`:""]];
 document.getElementById("tiles").innerHTML=tiles.map(([k,v,d])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${esc(d)}</div></div>`).join("");
 
 // chart
@@ -202,13 +225,13 @@ function draw(){
   el.addEventListener("mouseleave",()=>tip.style.display="none");});
 }
 draw(); addEventListener("resize",draw);
-document.getElementById("revtable").innerHTML=`<table><tr><th>Reviewed</th><th>Clip dates</th><th class="num">Clips</th><th class="num">Animals</th><th class="num">Species</th><th class="num">Pecks IOA</th><th class="num">Side time IOA</th><th class="num">Values changed</th><th>Kind</th></tr>`+
- D.reviews.map(r=>`<tr><td>${r.reviewed_on}</td><td>${r.clip_dates}</td><td class="num">${r.clips}</td><td class="num">${r.animals}</td><td class="num">${pct(r.species)}</td><td class="num">${two(r.pecks)}</td><td class="num">${two(r.time)}</td><td class="num">${r.changes}</td><td>${r.blanket?"blanket confirmation":"field by field"}</td></tr>`).join("")+`</table>`;
+document.getElementById("revtable").innerHTML=`<table><tr><th>Reviewed</th><th>Clip dates</th><th class="num">Clips</th><th class="num">Animals</th><th class="num">Species</th><th class="num">Pecks IOA</th><th class="num">Side time IOA</th><th class="num">Duration agreement</th><th class="num">Values changed</th><th>Kind</th></tr>`+
+ D.reviews.map(r=>`<tr><td>${r.reviewed_on}</td><td>${r.clip_dates}</td><td class="num">${r.clips}</td><td class="num">${r.animals}</td><td class="num">${pct(r.species)}</td><td class="num">${two(r.pecks)}</td><td class="num">${two(r.time)}</td><td class="num">${pct(r.dur)}</td><td class="num">${r.changes}</td><td>${r.blanket?"blanket confirmation":"field by field"}</td></tr>`).join("")+`</table>`;
 
 // field tables
 const TT=[["all","All reviewed clips"],["before",`Before the peck rule change (clips before ${D.rule_change})`],["after",`After the peck rule change (clips from ${D.rule_change})`]];
-document.getElementById("tables").innerHTML=TT.map(([k,t])=>{const b=D.tables[k];return `<div class="card"><h2>${t}</h2><p class="cap">${b.clips} clips, ${b.animals} animals</p><table><tr><th>Field</th><th class="num">N</th><th class="num">Exact</th><th class="num">IOA</th></tr>`+
- b.rows.map(r=>`<tr title="${esc(r.note)}"><td>${r.field}</td><td class="num">${r.n}</td><td class="num">${pct(r.exact)}</td><td class="num">${two(r.ioa)}</td></tr>`).join("")+`</table>`+
+document.getElementById("tables").innerHTML=TT.map(([k,t])=>{const b=D.tables[k];return `<div class="card"><h2>${t}</h2><p class="cap">${b.clips} clips, ${b.animals} animals</p><table><tr><th>Field</th><th class="num">N</th><th class="num">Exact</th><th class="num">IOA</th><th class="num">Duration</th></tr>`+
+ b.rows.map(r=>`<tr title="${esc(r.note)}"><td>${r.field}</td><td class="num">${r.n}</td><td class="num">${pct(r.exact)}</td><td class="num">${two(r.ioa)}</td><td class="num">${pct(r.dur)}</td></tr>`).join("")+`</table>`+
  `<p class="note">${b.rows.filter(r=>r.note).map(r=>`${r.field}: ${esc(r.note)}`).join("<br>")}</p></div>`;}).join("");
 
 // differences
