@@ -78,3 +78,52 @@ David checked 43 clips against our scores. Species and side time agreed almost p
 ## IOA result for the peck rule (2026-12-05)
 
 David reviewed the 157 remaining sampled clips (Nov 15-23 remainder, Nov 24-29, Nov 30-Dec 1, Dec 2-3, Dec 4) and agreed with every value, so no corrections were needed. The "count every dip toward the tray" rule from 2026-11-24 stands as written; the higher peck rate it gives (about 30 pecks/min against about 22 before) matches his counts. Record: ioa/david_review_2026-12-05_all_confirmed.csv.
+
+## Standing rules from David's reviews (updated 2026-12-28)
+
+Source: every disagreement in `ioa/irr_ledger.csv` (79 field disagreements over 9 reviews, Nov 24 to Dec 28). Each rule below targets an error that has recurred. Apply them on every clip. After each new review, update the error table at the end of this section.
+
+### 1. Pecks: we now over-count small dips (biggest remaining error)
+
+Since the 2026-11-24 "count every dip" rule, 20 of 32 peck corrections went down. In 8 of those (7 clips) David counted 0 where we counted 1-2. Almost all came from birds standing on a **rail** (back rail, far rail or near rail) and bobbing the head, often backlit, silhouetted near the lens, or at dusk. The dip rule still applies, but a dip has to reach the seed:
+
+- Count a dip only if the head clearly drops **below the tray rim, into the tray area**, at 15 fps. Scanning or a head bob that stays at rim height is not a peck, even if it is directed toward the tray.
+- For birds on the **back/far rail**, also require the bill to travel forward over the tray, not just down.
+- Backlit, silhouetted or dusk clips: if you cannot see whether the head went below the rim, do not count the dip. Note it in `peck_range` (for example "0-2") and set confidence to low.
+- Under-counts still happen in long, fast feeding bouts (for example Dec 11 15:30, 21 against 25; Dec 21 13:29, 4 against 8; Dec 25 17:36, 14 against 21). For any bout of more than about 5 pecks, step through it at 15 fps rather than estimating from 4 fps.
+- Calibration (ours -> David): 12-26_134722 YRWA L1 R2 -> 0/0 (rail bobbing); 12-12_121021 bluebird R2 -> 0; 12-15_110921 bluebird R2 -> 0; 12-11_092201 titmouse R1 -> 0; 12-25_124058 bird 2 bluebird R5 -> 1; 12-11_105757 bluebird near lens L8 -> 4; 12-07_153040 woodpecker L4 -> 1.
+
+### 2. Missed animals: brief visits and second birds (7 misses)
+
+David added 7 animals we missed: 11-19_103142 titmouse, 12-10_114616 cardinal (0.25 s), 12-12_143507 Pine Warbler (0.5 s), 12-19_133622 bluebird, 12-21_141628 bluebird (0.5 s), and 12-22_101404 chickadee and titmouse. Most stayed 1 s or less with 0-2 pecks, or arrived while another bird was present or after it left.
+
+- After scoring the main bird, do a **second full 4 fps pass looking only for other animals**: arrivals after the first bird leaves, a bird behind or beside the main one, and touch-and-go landings at the frame edges.
+- A landing of even one frame (0.25 s) on a rail or tray gets its own row.
+- When birds are flying around the feeder (chases, flocks), check each landing frame individually.
+
+### 3. Species IDs: check the hard pairs explicitly
+
+- **Eastern Phoebe vs Yellow-rumped Warbler, especially at dusk** (12-25_172026 and 12-25_173613 were phoebes). A phoebe is plain grey-brown above with a darker head and **no streaking**, a whitish throat, an upright posture and tail-wagging, and a thin black bill. A Yellow-rumped Warbler has a streaked breast/back, a yellow side patch and a yellow rump. In poor light, if you cannot see streaking or yellow, do not call it a warbler. Say which marks you saw and set confidence to medium or low.
+- **Carolina Wren vs sparrows** (12-14_153743 "sparrow" was a wren). A wren has a long white eyebrow, a rich rufous-buff unstreaked breast, a long curved bill and often a cocked tail. White-throated Sparrows have a streaked back, a white throat patch and a conical bill.
+- **Common Ground Dove vs Mourning Dove.** A Ground Dove is sparrow-sized with a scaly head and breast, rufous in the wings when flying, and a short tail. A Mourning Dove is larger with a long pointed tail and a plain head. Check size against the tray before calling a Ground Dove.
+- **Grackle vs other dark birds.** Note the eye colour, tail shape and iridescence before naming it.
+- Species with no Sheet column yet (for example Dark-eyed Junco, Palm Warbler): score them normally and flag them in `notes` so the orchestrator can raise them with David.
+
+### 4. Confidence must mean something
+
+Use `confidence` = low whenever pecks or species rest on a backlit, blurred, dusk or near-lens view, and say why in `notes`. The IOA sample stays random (so agreement figures stay unbiased), but honest confidence lets us check later whether errors concentrate in low-confidence rows.
+
+### Error table (update after each review)
+
+| Review (file) | Clips | Peck over / under | Missed animals | Species errors |
+|---|---|---|---|---|
+| 2026-11-24 (Nov 15-23) | 43 | 1 / 12 | 1 | 0 |
+| 2026-12-05 (Nov 24-Dec 4, all confirmed) | 157 | 0 / 0 | 0 | 0 |
+| 2026-12-06 (Dec 5) | 10 | 0 / 1 | 0 | 0 |
+| 2026-12-09 (Dec 6-8) | 30 | 3 / 0 | 0 | 0 |
+| 2026-12-11 (Dec 9-10) | 20 | 0 / 1 | 1 | 0 |
+| 2026-12-26 (Dec 11-19) | 88 | 9 / 5 | 2 | 1 (wren as sparrow) |
+| 2026-12-26 (Dec 20-23) | 40 | 2 / 4 | 3 | 0 |
+| 2026-12-28 (Dec 24-27) | 40 | 6 / 1 | 0 | 2 (phoebe as warbler) |
+
+Counts are peck fields (left or right) changed, computed from `ioa/irr_ledger.csv`. The aim for the next review is fewer peck over-counts and no missed animals.
